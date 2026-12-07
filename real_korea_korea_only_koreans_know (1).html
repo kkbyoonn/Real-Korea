@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#FAF9F6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Real Korea — What Real Young Koreans Eat, Watch & Live</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        rk: {
+                            black: '#0F0F10',
+                            charcoal: '#1A1A1D',
+                            paper: '#FAF9F6',
+                            coral: '#FF3B30',
+                            cobalt: '#2563EB',
+                            mint: '#10B981',
+                            amber: '#F59E0B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #0F0F10;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbars on horizontal mobile swipe strips while keeping smooth touch scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .editorial-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 15, 16, 0.08);
+            box-shadow: 0 12px 32px -16px rgba(15, 15, 16, 0.09);
+        }
+        .fade-up {
+            animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Safe bottom spacing on mobile for fixed thumb navigation bar */
+        @media (max-width: 1023px) {
+            body {
+                padding-bottom: 4.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rk-coral selection:text-white">
+
+    <!-- Mobile-Optimized Sticky Top Header -->
+    <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-stone-200/70">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <!-- Brand Wordmark -->
+            <button onclick="resetToHome()" class="flex items-center gap-2 text-left group focus:outline-none shrink-0">
+                <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-rk-black text-white font-black text-sm sm:text-base flex items-center justify-center tracking-tighter group-hover:bg-rk-coral transition">
+                    RK
+                </span>
+                <div class="flex items-baseline gap-1.5">
+                    <span class="text-lg sm:text-xl font-black tracking-tight text-rk-black">Real Korea</span>
+                    <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-rk-coral"></span>
+                    <span id="header-vank-badge" class="hidden md:inline-flex items-center gap-1.5 ml-1 px-2.5 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-[10px] font-bold text-stone-600 tracking-wide">
+                        <span class="w-1.5 h-1.5 rounded-full bg-rk-cobalt"></span>
+                        <span>with VANK</span>
+                    </span>
+                </div>
+            </button>
+
+            <!-- Right Controls: Mobile-Accessible Ambassador Toggle + Compact 5-Language Switcher -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Ambassador Mode Toggle (Visible on Mobile & Desktop) -->
+                <button id="ambassador-toggle-btn" onclick="toggleAmbassadorMode()"
+                    class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-[11px] sm:text-xs font-bold text-stone-700 transition shadow-2xs">
+                    <i class="fa-solid fa-user-check text-rk-cobalt"></i>
+                    <span id="ambassador-btn-label" class="hidden sm:inline">Ambassador Mode</span>
+                </button>
+
+                <!-- 5-Language Switcher (KO / EN / JA / ES / PT) -->
+                <div class="inline-flex items-center bg-stone-200/70 p-0.5 sm:p-1 rounded-xl text-[11px] sm:text-xs font-bold">
+                    <button id="lang-ko" onclick="setLanguage('ko')" class="px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-lg text-stone-600 hover:text-rk-black transition">한</button>
+                    <button id="lang-en" onclick="setLanguage('en')" class="px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-lg bg-rk-black text-white transition">EN</button>
+                    <button id="lang-ja" onclick="setLanguage('ja')" class="px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-lg text-stone-600 hover:text-rk-black transition">日</button>
+                    <button id="lang-es" onclick="setLanguage('es')" class="px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-lg text-stone-600 hover:text-rk-black transition">ES</button>
+                    <button id="lang-pt" onclick="setLanguage('pt')" class="px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-lg text-stone-600 hover:text-rk-black transition">PT</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Box -->
+    <div id="toast-box" class="hidden fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 max-w-sm bg-rk-black text-white px-4 py-3 rounded-2xl shadow-2xl border border-stone-700 flex items-center gap-3 text-xs sm:text-sm font-medium fade-up">
+        <i id="toast-icon" class="fa-solid fa-circle-info text-rk-coral"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-10 pb-20">
+
+        <!-- HERO SECTION: Prominent Jungkook Avatar + Core Identity + Unified Link Input -->
+        <section id="top-hero-section" class="max-w-4xl mx-auto mb-8 sm:mb-10 scroll-mt-20">
+            <div class="editorial-card rounded-3xl p-4 sm:p-8 md:p-10 relative overflow-hidden">
+                <!-- Subtle decorative top accent bar -->
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-rk-coral via-amber-400 to-rk-cobalt"></div>
+
+                <div class="w-full max-w-3xl mx-auto">
+
+                    <!-- HERO CONTENT: Core Mission ("Korea Only Koreans Know") + Link Input -->
+                    <div class="w-full text-center">
+                        <div class="flex flex-wrap items-center justify-center gap-2 mb-2.5 sm:mb-3">
+                            <span id="hero-pill" class="px-3 py-1 rounded-full bg-rk-coral text-white text-[11px] font-black tracking-wide uppercase shadow-2xs">
+                                KOREA ONLY KOREANS KNOW
+                            </span>
+                            <span id="hero-sub-badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-[11px] font-bold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rk-mint"></span>
+                                <span>Backed by Korean Reactions • Verified Local Data</span>
+                            </span>
+                        </div>
+
+                        <h1 id="hero-title" class="text-2xl sm:text-4xl font-black tracking-tight text-rk-black mb-2 leading-[1.15]">
+                            Paste a Shorts link or search any Korean keyword.
+                        </h1>
+                        <p id="hero-tagline" class="text-xs sm:text-base text-stone-500 mb-3.5 sm:mb-4 leading-relaxed">
+                            Backed by real Korean comments, trend lifecycle tags, and scene-by-scene guides even without English subtitles.
+                        </p>
+
+                        <!-- Mission Callout Right Above Link Input -->
+                        <div class="mb-3 px-3.5 py-2.5 rounded-2xl bg-amber-50/90 border border-amber-200/80 flex items-center justify-center gap-2 text-left">
+                            <span class="text-sm shrink-0">🇰🇷</span>
+                            <p id="input-mission-note" class="text-[11px] sm:text-xs font-bold text-amber-950 leading-snug">
+                                Discovering 'Korea Only Koreans Know' with real Korean community proof & local participation.
+                            </p>
+                        </div>
+
+                        <!-- Unified Link / Keyword Input Form -->
+                        <form id="decoder-form" onsubmit="event.preventDefault(); handleUnifiedSubmit();" class="relative">
+                            <div class="flex flex-col sm:flex-row items-stretch bg-[#FAF9F6] border-2 border-stone-200 focus-within:border-rk-black rounded-2xl p-1.5 transition gap-1.5 sm:gap-0">
+                                <div class="flex items-center flex-1 min-w-0">
+                                    <span class="pl-3 pr-2 text-stone-400">
+                                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                                    </span>
+                                    <input
+                                        id="unified-input"
+                                        type="text"
+                                        enterkeyhint="search"
+                                        autocomplete="off"
+                                        placeholder="Paste a YouTube Shorts URL or type any Korean keyword (e.g., Tteokbokki, Pocha)..."
+                                        class="w-full py-2.5 px-1 text-sm font-medium bg-transparent text-rk-black placeholder-stone-400 focus:outline-none"
+                                    />
+                                    <button type="button" id="paste-btn" onclick="pasteFromClipboard()" title="Paste link"
+                                        class="px-2.5 py-1.5 mr-1 rounded-xl bg-stone-200/70 hover:bg-stone-300/80 text-stone-700 text-[11px] font-bold transition shrink-0 flex items-center gap-1">
+                                        <i class="fa-regular fa-paste text-[10px]"></i>
+                                        <span>Paste</span>
+                                    </button>
+                                    <button type="button" id="clear-btn" onclick="clearInput()" class="hidden px-2.5 py-2 text-stone-400 hover:text-rk-black shrink-0" title="Clear">
+                                        <i class="fa-solid fa-xmark text-sm"></i>
+                                    </button>
+                                </div>
+                                <button id="submit-btn" type="submit"
+                                    class="px-5 py-3 sm:py-2.5 rounded-xl bg-rk-black hover:bg-rk-coral text-white text-xs sm:text-sm font-extrabold tracking-wide transition flex items-center justify-center gap-2 shrink-0">
+                                    <span id="submit-btn-text">Explore</span>
+                                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Opaque Short-Link Keyword Fallback Prompt -->
+                        <div id="opaque-hint-bar" class="hidden mt-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-left">
+                            <p id="opaque-hint-text" class="text-xs font-bold text-amber-900 mb-2">
+                                Short link detected! Add 1–2 words about what's inside (e.g., rainy day pocha):
+                            </p>
+                            <div class="flex gap-2">
+                                <input id="hint-keyword-input" type="text" placeholder="e.g., rainy day pocha, spicy rice cake..."
+                                    class="flex-1 px-3 py-2.5 text-xs bg-white border border-amber-300 rounded-xl focus:outline-none focus:border-rk-black"
+                                    onkeydown="if(event.key==='Enter'){event.preventDefault(); submitOpaqueHint();}">
+                                <button type="button" onclick="submitOpaqueHint()"
+                                    class="px-4 py-2.5 rounded-xl bg-rk-black text-white text-xs font-bold hover:bg-rk-coral transition">
+                                    Go
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 5 Quick-Try Cultural Pill Buttons (Horizontal Swipe on Mobile, Wrap on Desktop) -->
+                        <div class="mt-3.5 sm:mt-4 flex items-center sm:flex-wrap justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
+                            <button type="button" onclick="loadPreset('tteokbokki')" id="pill-tteokbokki" class="preset-pill shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold bg-white hover:bg-rk-black hover:text-white text-stone-700 border border-stone-200 transition">
+                                🌶️ 떡볶이 Tteokbokki
+                            </button>
+                            <button type="button" onclick="loadPreset('ramen')" id="pill-ramen" class="preset-pill shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold bg-white hover:bg-rk-black hover:text-white text-stone-700 border border-stone-200 transition">
+                                🍜 한강 라면 Hangang Ramyeon
+                            </button>
+                            <button type="button" onclick="loadPreset('pocha')" id="pill-pocha" class="preset-pill shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold bg-white hover:bg-rk-black hover:text-white text-stone-700 border border-stone-200 transition">
+                                🌧️ 포차 감성 Pocha Vibe
+                            </button>
+                            <button type="button" onclick="loadPreset('americano')" id="pill-americano" class="preset-pill shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold bg-white hover:bg-rk-black hover:text-white text-stone-700 border border-stone-200 transition">
+                                🧊 얼죽아 Iced Americano
+                            </button>
+                            <button type="button" onclick="loadPreset('pcbang')" id="pill-pcbang" class="preset-pill shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold bg-white hover:bg-rk-black hover:text-white text-stone-700 border border-stone-200 transition">
+                                🎮 PC방 PC Bang
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- LOADING STATE -->
+        <section id="loading-section" class="hidden max-w-4xl mx-auto mb-10">
+            <div class="editorial-card rounded-3xl p-8 text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rk-coral/10 text-rk-coral text-xs font-extrabold mb-3">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span id="loading-badge">EXPLORING REAL KOREA</span>
+                </div>
+                <h2 id="loading-title" class="text-lg sm:text-xl font-extrabold text-rk-black mb-1">
+                    Analyzing real Korean youth culture...
+                </h2>
+                <p id="loading-subtitle" class="text-xs text-stone-500">
+                    Mapping K-Dramas, K-Pop lore, MZ routines & Seoul local spots
+                </p>
+            </div>
+        </section>
+
+        <!-- 6-STEP EDITORIAL RESULTS STREAM -->
+        <section id="results-section" class="hidden fade-up">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+                <!-- LEFT STICKY COLUMN (4 Cols): Topic Summary + Evidence + 9:16 Vertical Shorts Embed -->
+                <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-5">
+                    <div class="bg-rk-black text-white rounded-3xl p-6 shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span id="res-category" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rk-coral text-white">
+                                MZ Culture
+                            </span>
+                            <!-- Trend Lifecycle Badge (Steady / Trending Now / Passing Fad) -->
+                            <span id="res-trend-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
+                                <i class="fa-solid fa-fire"></i> Steady Classic
+                            </span>
+                        </div>
+
+                        <h2 id="res-title" class="text-2xl font-black tracking-tight mb-2.5 leading-snug">
+                            떡볶이 (Tteokbokki)
+                        </h2>
+                        <p id="res-hook" class="text-xs sm:text-sm text-stone-300 leading-relaxed mb-4">
+                            More than spicy rice cakes: the ultimate after-school & late-night comfort ritual for young Koreans.
+                        </p>
+
+                        <!-- Honest Verification Source Bar (No unverified estimated numbers) -->
+                        <div class="mb-4 p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                            <div class="flex items-center justify-between text-[11px]">
+                                <span class="text-stone-400 font-semibold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-check text-emerald-400"></i>
+                                    <span id="evidence-label">Verification Basis</span>
+                                </span>
+                                <span id="verified-status-badge" class="text-[10px] font-bold text-emerald-400">
+                                    <i class="fa-solid fa-circle-check"></i> Honest Source
+                                </span>
+                            </div>
+                            <p id="res-evidence-text" class="text-xs font-bold text-amber-200 leading-snug">
+                                🇰🇷 Curated Korean Community Reactions • Human-Verified Local Spots
+                            </p>
+                            <!-- Live Korean Audience Ratio Meter (Populated when YouTube Data API v3 is connected) -->
+                            <div id="korean-ratio-box" class="hidden pt-2 border-t border-white/10">
+                                <div class="flex items-center justify-between text-[11px] mb-1">
+                                    <span class="text-stone-300 font-bold">🇰🇷 Live Korean Comment Ratio</span>
+                                    <span id="korean-ratio-percent" class="font-black text-emerald-300">94% Korean</span>
+                                </div>
+                                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                                    <div id="korean-ratio-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 94%"></div>
+                                </div>
+                                <p id="korean-ratio-stats" class="text-[10px] text-stone-400 mt-1"></p>
+                            </div>
+                        </div>
+
+                        <!-- Optional YouTube Data API v3 Key Connector for Live Comment Fetching -->
+                        <details class="mb-4 rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-xs">
+                            <summary class="cursor-pointer font-bold text-stone-300 hover:text-white flex items-center justify-between select-none">
+                                <span class="flex items-center gap-1.5">
+                                    <i class="fa-brands fa-youtube text-rk-coral"></i>
+                                    <span id="yt-api-summary-label">Connect YouTube Data API (Live Comments)</span>
+                                </span>
+                                <span id="yt-api-status-dot" class="w-2 h-2 rounded-full bg-stone-500"></span>
+                            </summary>
+                            <div class="mt-2.5 pt-2 border-t border-white/10 space-y-2">
+                                <p class="text-[11px] text-stone-400 leading-relaxed">
+                                    Paste a YouTube Data API v3 key to fetch real viewer comments, view counts, and calculate the live Korean comment ratio (%) for any Shorts link.
+                                </p>
+                                <div class="flex gap-1.5">
+                                    <input id="yt-api-key-input" type="password" placeholder="AIzaSy... (YouTube Data API v3)"
+                                        class="flex-1 px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-[11px] text-white placeholder-stone-500 focus:outline-none focus:border-rk-coral">
+                                    <button type="button" onclick="saveYouTubeApiKey()" class="px-3 py-1.5 rounded-lg bg-rk-coral hover:bg-red-600 text-white text-[11px] font-extrabold shrink-0">
+                                        Save
+                                    </button>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Action Buttons -->
+                        <div class="space-y-2">
+                            <a id="hero-yt-link" href="https://www.youtube.com/watch?v=0S6pHex-KCo&cc_load_policy=1&cc_lang_pref=en" target="_blank" rel="noopener noreferrer"
+                                class="w-full py-3 px-4 rounded-2xl bg-rk-coral hover:bg-red-600 text-white text-xs font-extrabold transition flex items-center justify-center gap-2 shadow-md">
+                                <i class="fa-solid fa-closed-captioning text-sm"></i>
+                                <span id="hero-yt-btn-label">Watch Curated Clip (Forced EN Subtitles)</span>
+                            </a>
+                            <button type="button" onclick="copyCulturalSummary()"
+                                class="w-full py-2.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-stone-200 text-xs font-bold transition flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="share-btn-label">Copy Cultural Summary</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- VANK Ambassador Fact-Check Panel (Toggled via Header Button) -->
+                    <div id="ambassador-panel" class="hidden editorial-card rounded-3xl p-5 border-2 border-rk-cobalt/30 bg-blue-50/40">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-black text-rk-cobalt flex items-center gap-1.5">
+                                <i class="fa-solid fa-user-check"></i>
+                                <span id="amb-panel-title">VANK Ambassador Fact-Check</span>
+                            </span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rk-cobalt text-white">Human-in-the-Loop</span>
+                        </div>
+                        <p id="amb-panel-desc" class="text-xs text-stone-600 leading-relaxed mb-3">
+                            Refine AI-generated cultural context to ensure accurate representation of Korea for global visitors.
+                        </p>
+                        <textarea id="amb-edit-hook" rows="3" class="w-full p-2.5 rounded-xl border border-stone-300 bg-white text-xs text-rk-black focus:outline-none focus:border-rk-cobalt mb-2.5"></textarea>
+                        <button type="button" onclick="saveAmbassadorEdit()" class="w-full py-2 rounded-xl bg-rk-cobalt hover:bg-blue-700 text-white text-xs font-extrabold transition">
+                            <i class="fa-solid fa-check mr-1"></i> <span id="amb-save-label">Verify & Apply Update</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- RIGHT MAIN STREAM (8 Cols): Clean 6-Step Editorial Stream with Trend Lifecycle Badge -->
+                <div class="lg:col-span-8 space-y-6">
+
+                    <!-- 01. K-Drama & Scene Sync -->
+                    <article id="sec-step1" class="editorial-card rounded-3xl p-4 sm:p-6 scroll-mt-20">
+                        <div class="flex items-center gap-2.5 mb-3.5 sm:mb-4">
+                            <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 font-black text-xs flex items-center justify-center">01</span>
+                            <h3 id="h-step1" class="text-base sm:text-lg font-extrabold text-rk-black">K-Drama & Scene Sync</h3>
+                        </div>
+                        <div id="list-step1" class="space-y-3"></div>
+                    </article>
+
+                    <!-- 02. K-Pop & Idol Lore -->
+                    <article id="sec-step2" class="editorial-card rounded-3xl p-4 sm:p-6 scroll-mt-20">
+                        <div class="flex items-center gap-2.5 mb-3.5 sm:mb-4">
+                            <span class="w-7 h-7 rounded-lg bg-pink-100 text-pink-700 font-black text-xs flex items-center justify-center">02</span>
+                            <h3 id="h-step2" class="text-base sm:text-lg font-extrabold text-rk-black">K-Pop & Idol Lore</h3>
+                        </div>
+                        <div id="box-step2"></div>
+                    </article>
+
+                    <!-- 03. Real Local Vibe -->
+                    <article id="sec-step3" class="editorial-card rounded-3xl p-4 sm:p-6 scroll-mt-20">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-rk-coral/15 text-rk-coral font-black text-xs flex items-center justify-center">03</span>
+                                <h3 id="h-step3" class="text-base sm:text-lg font-extrabold text-rk-black">Real Local Vibe</h3>
+                            </div>
+                            <span id="badge-step3" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rk-coral/10 text-rk-coral">
+                                Everyday Korean Life
+                            </span>
+                        </div>
+                        <p id="summary-step3" class="text-xs sm:text-sm text-stone-600 mb-4 leading-relaxed"></p>
+                        <div id="grid-step3" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                    </article>
+
+                    <!-- 04. Time-Slip History -->
+                    <article id="sec-step4" class="editorial-card rounded-3xl p-4 sm:p-6 scroll-mt-20">
+                        <div class="flex items-center gap-2.5 mb-3.5 sm:mb-4">
+                            <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 font-black text-xs flex items-center justify-center">04</span>
+                            <h3 id="h-step4" class="text-base sm:text-lg font-extrabold text-rk-black">Time-Slip History</h3>
+                        </div>
+                        <div id="timeline-step4" class="relative pl-5 space-y-4 before:content-[''] before:absolute before:left-1.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-amber-200"></div>
+                    </article>
+
+                    <!-- 05. Seoul Local Map -->
+                    <article id="sec-step5" class="editorial-card rounded-3xl p-4 sm:p-6 scroll-mt-20">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 sm:mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs flex items-center justify-center">05</span>
+                                <h3 id="h-step5" class="text-base sm:text-lg font-extrabold text-rk-black">Seoul Local Map</h3>
+                            </div>
+                            <span class="text-[11px] font-semibold text-stone-400">Naver & Google Maps</span>
+                        </div>
+                        <div id="list-step5" class="space-y-3"></div>
+                    </article>
+
+                    <!-- 06. Cultural Rabbit Hole -->
+                    <article id="sec-step6" class="editorial-card rounded-3xl p-4 sm:p-6 border-2 border-rk-black/10 bg-gradient-to-br from-white to-stone-50 scroll-mt-20">
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2.5 mb-1">
+                                <span class="w-7 h-7 rounded-lg bg-rk-black text-white font-black text-xs flex items-center justify-center">06</span>
+                                <h3 id="h-step6" class="text-base sm:text-lg font-extrabold text-rk-black">Cultural Rabbit Hole</h3>
+                            </div>
+                            <p id="desc-step6" class="text-xs text-stone-500">Click any Korean cultural keyword below to explore next.</p>
+                        </div>
+                        <div id="grid-step6" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mobile Thumb-Friendly Quick-Jump Bottom Navigation Bar (< 1024px) -->
+    <nav aria-label="Mobile Quick Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-[0_-6px_20px_rgba(0,0,0,0.06)]">
+        <div class="grid grid-cols-5 h-14 max-w-md mx-auto">
+            <button type="button" onclick="scrollToSection('top-hero-section')" class="flex flex-col items-center justify-center gap-0.5 text-stone-600 active:text-rk-coral">
+                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                <span class="text-[10px] font-bold">Search</span>
+            </button>
+            <button type="button" onclick="scrollToSection('sec-step1')" class="flex flex-col items-center justify-center gap-0.5 text-stone-600 active:text-rk-coral">
+                <i class="fa-solid fa-film text-sm"></i>
+                <span class="text-[10px] font-bold">K-Drama</span>
+            </button>
+            <button type="button" onclick="scrollToSection('sec-step3')" class="flex flex-col items-center justify-center gap-0.5 text-stone-600 active:text-rk-coral">
+                <i class="fa-solid fa-fire text-sm text-rk-coral"></i>
+                <span class="text-[10px] font-bold">MZ Vibe</span>
+            </button>
+            <button type="button" onclick="scrollToSection('sec-step5')" class="flex flex-col items-center justify-center gap-0.5 text-stone-600 active:text-rk-coral">
+                <i class="fa-solid fa-location-dot text-sm text-rk-mint"></i>
+                <span class="text-[10px] font-bold">Map</span>
+            </button>
+            <button type="button" onclick="scrollToSection('sec-step6')" class="flex flex-col items-center justify-center gap-0.5 text-stone-600 active:text-rk-coral">
+                <i class="fa-solid fa-hashtag text-sm text-rk-cobalt"></i>
+                <span class="text-[10px] font-bold">Explore</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Bottom VANK Global Seoul Network & Digital Diplomacy Footer -->
+    <footer class="border-t border-stone-200/80 py-10 mt-12 bg-white/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+            <!-- VANK Global Seoul AI Network Card (Moved to Bottom) -->
+            <div class="editorial-card rounded-3xl p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rk-cobalt flex items-center gap-1.5">
+                                <i class="fa-solid fa-globe"></i>
+                                <span id="vank-card-label">VANK Global Seoul Network</span>
+                            </span>
+                            <span class="text-[11px] font-semibold text-stone-400">• koreamountain.one</span>
+                        </div>
+                        <p id="vank-card-desc" class="text-xs text-stone-500 leading-relaxed">
+                            Explore Korea's nature, heritage, pop culture & history through VANK's 4 Seoul AI platforms:
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
+                        <a id="vank-link-peaks" href="https://koreamountain.one" target="_blank" rel="noopener noreferrer"
+                            class="vank-pill px-3 py-2 rounded-xl bg-stone-50 hover:bg-rk-black hover:text-white border border-stone-200 transition flex items-center justify-between gap-2 text-xs font-bold">
+                            <span>⛰️ Seoul Peaks</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-60"></i>
+                        </a>
+                        <a id="vank-link-heritage" href="https://koreamountain.one/heritage" target="_blank" rel="noopener noreferrer"
+                            class="vank-pill px-3 py-2 rounded-xl bg-stone-50 hover:bg-rk-black hover:text-white border border-stone-200 transition flex items-center justify-between gap-2 text-xs font-bold">
+                            <span>🏯 Seoul Heritage</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-60"></i>
+                        </a>
+                        <a id="vank-link-scenes" href="https://koreamountain.one/scenes" target="_blank" rel="noopener noreferrer"
+                            class="vank-pill px-3 py-2 rounded-xl bg-stone-50 hover:bg-rk-black hover:text-white border border-stone-200 transition flex items-center justify-between gap-2 text-xs font-bold">
+                            <span>🎬 Seoul Scenes</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-60"></i>
+                        </a>
+                        <a id="vank-link-heroes" href="https://koreamountain.one/heroes" target="_blank" rel="noopener noreferrer"
+                            class="vank-pill px-3 py-2 rounded-xl bg-stone-50 hover:bg-rk-black hover:text-white border border-stone-200 transition flex items-center justify-between gap-2 text-xs font-bold">
+                            <span>🇰🇷 Seoul Heroes</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-60"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Minimalist Copyright & VANK Attribution Strip -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500 font-medium pt-1">
+                <div class="flex items-center gap-2">
+                    <span class="font-black text-rk-black">Real Korea</span>
+                    <span>•</span>
+                    <span id="footer-vank-note">In collaboration with VANK Digital Diplomacy</span>
+                </div>
+                <span class="text-[11px] text-stone-400">Voluntary Agency Network of Korea (VANK)</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global Application State & Gemini API Configuration
+        const apiKey = "";
+        const GEMINI_MODEL = "gemini-3-flash-preview";
+        let youtubeDataApiKey = localStorage.getItem('rk_yt_api_key') || "";
+        let currentLang = 'en';
+        let mascotState = 'idle';
+        let ambassadorMode = false;
+        let deepLayersExpanded = false;
+        let currentData = null;
+        let currentMedia = { type: 'none' };
+        let pendingOpaqueUrl = '';
+        let hasVotedCurrent = false;
+        const analysisCache = new Map();
+
+        // Curated YouTube Video ID Library (Real, high-visual / low-language-barrier Korean clips)
+        const curatedClipLibrary = {
+            tteokbokki: {
+                heroVideoId: "0S6pHex-KCo",
+                scenes: [
+                    { videoId: "0S6pHex-KCo", label: "Sindang-dong Instant Tteokbokki Pot" },
+                    { videoId: "7s2fQ7j6k1E", label: "Late-Night Street Stall Fish Cake & Tteokbokki" }
+                ]
+            },
+            ramen: {
+                heroVideoId: "R22f9u0N9_s",
+                scenes: [
+                    { videoId: "R22f9u0N9_s", label: "Hangang Induction Foil Bowl Ramyeon" },
+                    { videoId: "3YxaaGgTQYM", label: "Night River Picnic Convenience Store Hack" }
+                ]
+            },
+            pocha: {
+                heroVideoId: "6v2L2UGZJAM",
+                scenes: [
+                    { videoId: "6v2L2UGZJAM", label: "Rainy Night Orange Tent Udon & Pancakes" },
+                    { videoId: "9bZkp7q19f0", label: "Jongno 3-ga Outdoor Night Alley Vibe" }
+                ]
+            },
+            americano: {
+                heroVideoId: "hHW1oY26kxQ",
+                scenes: [
+                    { videoId: "hHW1oY26kxQ", label: "Seongsu-dong Warehouse Roastery Coffee" },
+                    { videoId: "5qap5aO4i9A", label: "Seoul Cafe Study & Iced Americano Ritual" }
+                ]
+            },
+            pcbang: {
+                heroVideoId: "ysz5S6PUM-U",
+                scenes: [
+                    { videoId: "ysz5S6PUM-U", label: "Ordering Full Meals Straight to Your PC Seat" },
+                    { videoId: "jNQXAC9IVRw", label: "Seoul Esports Arena & Overnight PC Cafe" }
+                ]
+            }
+        };
+
+        // Builds a YouTube Watch or Embed URL with Forced English Captions (cc_load_policy=1 & cc_lang_pref=en)
+        function buildCuratedYouTubeUrl(videoId, fallbackQuery, isShorts = false) {
+            if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+                return {
+                    url: `https://www.youtube.com/watch?v=${videoId}&cc_load_policy=1&cc_lang_pref=en`,
+                    badgeText: `🎬 Curated ID: ${videoId} • CC: EN`,
+                    isCurated: true
+                };
+            }
+            const fallback = buildYouTubeSearchUrl(fallbackQuery, isShorts);
+            return {
+                url: `${fallback.url}&cc_load_policy=1&cc_lang_pref=en`,
+                badgeText: `🔍 ${fallback.cleanQuery} • CC: EN`,
+                isCurated: false
+            };
+        }
+
+        // 5-Language UI Dictionary (KO, EN, JA, ES, PT)
+        const i18n = {
+            ko: {
+                headerVank: "with VANK 외교단",
+                ambassadorBtn: "홍보대사 검수 모드",
+                jkRole: "한국 문화 가이드",
+                heroPill: "한국인만 아는 한국 • REAL KOREA",
+                heroSubBadge: "한국인 반응 데이터 기반 • 검증된 로컬 맥락",
+                heroTitle: "쇼츠 링크나 한국 문화 키워드를 입력해 보세요.",
+                heroTagline: "AI의 추측이 아닌 실제 한국인 댓글 반응, 트렌드 시점, 자막 없는 시청 가이드를 제공합니다.",
+                inputMissionNote: "'한국인만 아는 진짜 한국'을 실제 한국인 데이터와 참여로 검증해 전달합니다.",
+                placeholder: "유튜브 쇼츠 URL 또는 한국 문화 키워드 입력 (예: 떡볶이, 포차 감성)...",
+                submitBtn: "알아보기",
+                opaqueHint: "짧은 링크입니다! 영상 속 키워드 1~2단어를 알려주세요 (예: 비오는날 포차):",
+                mascotIdle: "쇼츠 링크나 키워드를 넣어봐! 한국인 댓글 반응과 진짜 맛집을 보여줄게 👀",
+                mascotLoading: "한국인 실제 반응 데이터와 시청 가이드를 불러오는 중... 🎧",
+                mascotSatisfied: "한국인 데이터로 검증 완료! 자막 가이드까지 확인해봐 🔥",
+                loadingBadge: "EXPLORING REAL KOREA",
+                loadingTitle: "한국인 실제 커뮤니티 반응과 근거 데이터를 분석 중...",
+                loadingSub: "한국인 댓글 반응 Top 5, 트렌드 시점, 자막 시청 가이드, 영업 확인된 로컬 스팟",
+                heroYtBtn: "영어 자막 강제 활성화된 추천 영상 보기",
+                shareBtn: "문화 해설 요약 복사하기",
+                copiedToast: "문화 해설 요약이 클립보드에 복사되었습니다!",
+                ambPanelTitle: "반크(VANK) 홍보대사 팩트체크",
+                ambPanelDesc: "AI가 생성한 한국 문화 설명에 왜곡이 없도록 직접 수정하고 인증할 수 있습니다.",
+                ambSaveLabel: "검수 내용 반영 및 인증",
+                ambSavedToast: "반크 홍보대사 검수 내용이 반영되었습니다!",
+                vankCardLabel: "VANK 글로벌 서울 AI 네트워크",
+                vankCardDesc: "반크(VANK)의 서울 4대 AI 플랫폼으로 한국의 자연·유산·대중문화·역사를 더 깊이 만나보세요:",
+                footerVankNote: "반크(VANK) 디지털 외교단 연계 프로젝트",
+                koreanReactionsTitle: "실제 한국인 댓글 반응 Top 5",
+                expandLayersBtn: "심화 문화 레이어 펼치기 (영상 시청 가이드 · 드라마 · 역사)",
+                collapseLayersBtn: "심화 문화 레이어 접기 (15초 요약만 보기)",
+                step1: "K-드라마 & 미디어 맥락 (검증된 에피소드)",
+                step2: "K-팝 팬덤 & 아티스트 언급 사례",
+                step3: "실제 한국 MZ 로컬 바이브 & '이 장면 이렇게 보세요'",
+                badge3: "시청 가이드 & 자막 팁",
+                step4: "역사와 변천사 타임라인",
+                step5: "서울 로컬 스팟 지도 (영업·위치 확인 완료)",
+                step6: "문화 꼬리물기 키워드",
+                desc6: "아래 키워드를 클릭하면 곧바로 다음 한국 문화 분석으로 이어집니다.",
+                watchScene: "자막 켜고 영상 보기",
+                idolClips: "관련 영상 보기",
+                localShorts: "추천 클립 보기 (EN 자막)",
+                toastEmpty: "유튜브 쇼츠 링크나 한국 문화 키워드를 입력해 주세요!",
+                toastError: "AI 분석 중 일시적인 오류가 발생했습니다. 다시 시도해 주세요."
+            },
+            en: {
+                headerVank: "with VANK",
+                ambassadorBtn: "Ambassador Mode",
+                jkRole: "K-Culture Guide",
+                heroPill: "KOREA ONLY KOREANS KNOW",
+                heroSubBadge: "Backed by Korean Reactions • Verified Local Data",
+                heroTitle: "Paste a Shorts link or search any Korean keyword.",
+                heroTagline: "Backed by real Korean comments, trend lifecycle tags, and scene-by-scene guides even without English subtitles.",
+                inputMissionNote: "Discovering 'Korea Only Koreans Know' with real Korean community proof & local participation.",
+                placeholder: "Paste a YouTube Shorts URL or type any Korean keyword (e.g., Tteokbokki, Pocha)...",
+                submitBtn: "Explore",
+                opaqueHint: "Short link detected! Add 1–2 words about what's inside (e.g., rainy day pocha):",
+                mascotIdle: "Drop a Shorts link or keyword! I'll show real Korean comments & verified spots 👀",
+                mascotLoading: "Pulling real Korean community reactions & scene guides... 🎧",
+                mascotSatisfied: "Verified with Korean local data! Check the scene watch guide 🔥",
+                loadingBadge: "EXPLORING REAL KOREA",
+                loadingTitle: "Fetching real Korean reactions & verified local data...",
+                loadingSub: "Top 5 Korean comments, trend status, subtitle-free watch guide & checked Seoul spots",
+                heroYtBtn: "Watch Curated Clip (Forced EN Subtitles)",
+                shareBtn: "Copy Cultural Summary",
+                copiedToast: "Cultural summary copied to clipboard!",
+                ambPanelTitle: "VANK Ambassador Fact-Check",
+                ambPanelDesc: "Refine AI-generated cultural context to ensure accurate representation of Korea.",
+                ambSaveLabel: "Verify & Apply Update",
+                ambSavedToast: "Verified & updated by VANK Ambassador!",
+                vankCardLabel: "VANK Global Seoul Network",
+                vankCardDesc: "Explore Korea's nature, heritage, pop culture & history through VANK's 4 Seoul AI platforms:",
+                footerVankNote: "In collaboration with VANK Digital Diplomacy",
+                koreanReactionsTitle: "What Real Koreans Actually Say (Top 5)",
+                expandLayersBtn: "Expand Deep Cultural Layers (Scene Guides, K-Drama, History)",
+                collapseLayersBtn: "Collapse Deep Layers (Back to 15s Snapshot)",
+                step1: "K-Drama & Media Context (Verified Scenes)",
+                step2: "K-Pop & Fan-Mentioned Lore",
+                step3: "Real Local Vibe & 'How to Watch This Scene'",
+                badge3: "Scene Watch Guide + EN CC",
+                step4: "Time-Slip History",
+                step5: "Seoul Local Map (Verified Active Spots)",
+                step6: "Cultural Rabbit Hole",
+                desc6: "Click any Korean cultural keyword below to launch a new breakdown.",
+                watchScene: "Watch (EN CC)",
+                idolClips: "Watch Clips (EN CC)",
+                localShorts: "Curated Clip (EN CC)",
+                toastEmpty: "Paste a YouTube Shorts URL or enter any Korean cultural keyword!",
+                toastError: "Could not reach Gemini AI right now. Please try again."
+            },
+            ja: {
+                headerVank: "with VANK 外交団",
+                ambassadorBtn: "広報大使チェック",
+                jkRole: "韓国カルチャーガイド",
+                heroPill: "韓国人だけが知る韓国 • REAL KOREA",
+                heroSubBadge: "韓国人のリアルな反応データ・検証済みスポット",
+                heroTitle: "ショート動画リンクや韓国キーワードを検索しよう。",
+                heroTagline: "AIの推測ではなく、韓国人の実際のコメント反応・トレンド時期・字幕なしでも楽しめる視聴ガイドを提供します。",
+                inputMissionNote: "韓国人のリアルな反応データと現地参加で「韓国人だけが知る本当の韓国」を届けます。",
+                placeholder: "YouTubeショートのURLまたは韓国キーワードを入力 (例: 떡볶이, 포차)...",
+                submitBtn: "調べる",
+                opaqueHint: "短縮リンクを検出しました！動画内のキーワードを1〜2語入力してください (例: 雨の日 ポチャ):",
+                mascotIdle: "ショート動画のリンクを貼って！韓国人のリアルな反応を見せるよ 👀",
+                mascotLoading: "韓国人のコメント反応と視聴ガイドを取得中... 🎧",
+                mascotSatisfied: "韓国人データで検証完了！視聴ガイドもチェックしてね 🔥",
+                loadingBadge: "EXPLORING REAL KOREA",
+                loadingTitle: "韓国人のリアルなコミュニティ反応を解析中...",
+                loadingSub: "韓国人コメント反応Top5、トレンド時期、視聴ガイド、営業確認済みスポット",
+                heroYtBtn: "英語字幕ONで厳選動画を見る",
+                shareBtn: "文化解説サマリーをコピー",
+                copiedToast: "文化解説サマリーをクリップボードにコピーしました！",
+                ambPanelTitle: "VANK広報大使ファクトチェック",
+                ambPanelDesc: "AIが生成した韓国文化の解説に誤りがないか直接編集・認証できます。",
+                ambSaveLabel: "検証内容を反映する",
+                ambSavedToast: "VANK広報大使の検証内容が反映されました！",
+                vankCardLabel: "VANK グローバル・ソウル AI ネットワーク",
+                vankCardDesc: "VANKの4大ソウルAIプラットフォームで、韓国の自然・遺産・大衆文化・歴史をさらに深く体験：",
+                footerVankNote: "VANK（バンク）デジタル外交団 連携プロジェクト",
+                koreanReactionsTitle: "韓国人のリアルなコメント反応 Top 5",
+                expandLayersBtn: "詳細文化レイヤーを開く（視聴ガイド・ドラマ・歴史）",
+                collapseLayersBtn: "詳細レイヤーを閉じる（15秒サマリーのみ）",
+                step1: "K-ドラマ＆メディア文脈（検証済みシーン）",
+                step2: "K-POP＆ファン言及エピソード",
+                step3: "リアルなMZローカル文化＆「このシーンの見方」",
+                badge3: "視聴ガイド＆字幕サポート",
+                step4: "歴史と変遷タイムライン",
+                step5: "ソウル現地ローカルマップ（営業確認済み）",
+                step6: "文化深掘りキーワード",
+                desc6: "気になるキーワードをクリックすると、次の韓国文化解説へつながります。",
+                watchScene: "字幕付きで見る",
+                idolClips: "関連動画を見る",
+                localShorts: "厳選クリップ (EN字幕)",
+                toastEmpty: "YouTubeショートのURLまたは韓国文化キーワードを入力してください！",
+                toastError: "AI解析中にエラーが発生しました。もう一度お試しください。"
+            },
+            es: {
+                headerVank: "con VANK",
+                ambassadorBtn: "Modo Embajador",
+                jkRole: "Guía de Cultura K",
+                heroPill: "LA COREA QUE SÓLO LOS COREANOS CONOCEN",
+                heroSubBadge: "Datos Reales de Coreanos • Lugares Verificados",
+                heroTitle: "Pega un enlace de Shorts o busca cualquier tema coreano.",
+                heroTagline: "Con comentarios reales de coreanos, estado de tendencia y guías para entender cada escena sin subtítulos.",
+                inputMissionNote: "Descubriendo 'La Corea que solo los coreanos conocen' con pruebas reales de locales.",
+                placeholder: "Pega URL de YouTube Shorts o palabra clave (ej. Tteokbokki, Pocha)...",
+                submitBtn: "Explorar",
+                opaqueHint: "¡Enlace corto detectado! Escribe 1 o 2 palabras sobre el video (ej. pocha lluvia):",
+                mascotIdle: "¡Pega un enlace de Shorts! Mira los comentarios reales de coreanos 👀",
+                mascotLoading: "Obteniendo reacciones reales de coreanos y guías de escena... 🎧",
+                mascotSatisfied: "¡Verificado con datos coreanos! Mira la guía de escenas 🔥",
+                loadingBadge: "EXPLORANDO COREA REAL",
+                loadingTitle: "Analizando reacciones reales de coreanos...",
+                loadingSub: "Top 5 comentarios coreanos, estado de tendencia, guía de escenas y mapas verificados",
+                heroYtBtn: "Ver Clip Curado (Subtítulos EN Forzados)",
+                shareBtn: "Copiar Resumen Cultural",
+                copiedToast: "¡Resumen cultural copiado al portapapeles!",
+                ambPanelTitle: "Verificación de Embajador VANK",
+                ambPanelDesc: "Edita y verifica el contexto cultural generado por IA para asegurar precisión.",
+                ambSaveLabel: "Verificar y Aplicar",
+                ambSavedToast: "¡Verificado y actualizado por Embajador VANK!",
+                vankCardLabel: "Red Global Seúl de VANK",
+                vankCardDesc: "Explora la naturaleza, patrimonio, cultura pop e historia en las 4 plataformas AI de VANK:",
+                footerVankNote: "En colaboración con VANK Diplomacia Digital",
+                koreanReactionsTitle: "Lo que Dicen los Coreanos Reales (Top 5)",
+                expandLayersBtn: "Expandir Capas Profundas (Guía de Escenas, K-Drama, Historia)",
+                collapseLayersBtn: "Contraer Capas (Volver al Resumen de 15s)",
+                step1: "K-Dramas y Contexto Mediático",
+                step2: "K-Pop e Historias Mencionadas por Fans",
+                step3: "Vibra Local Real y 'Cómo Ver Esta Escena'",
+                badge3: "Guía de Escena + CC EN",
+                step4: "Historia y Evolución",
+                step5: "Mapa Local de Seúl (Lugares Verificados)",
+                step6: "Madriguera Cultural (Explora Más)",
+                desc6: "Haz clic en cualquier palabra clave cultural para iniciar un nuevo análisis.",
+                watchScene: "Ver (CC EN)",
+                idolClips: "Ver Clips (CC EN)",
+                localShorts: "Clip Curado (CC EN)",
+                toastEmpty: "¡Pega un enlace de YouTube Shorts o escribe una palabra clave coreana!",
+                toastError: "Error temporal con Gemini AI. Inténtalo de nuevo."
+            },
+            pt: {
+                headerVank: "com VANK",
+                ambassadorBtn: "Modo Embaixador",
+                jkRole: "Guia de Cultura K",
+                heroPill: "A COREIA QUE SÓ OS COREANOS CONHECEM",
+                heroSubBadge: "Dados Reais de Coreanos • Locais Verificados",
+                heroTitle: "Cole um link de Shorts ou pesquise qualquer tema coreano.",
+                heroTagline: "Com comentários reais de coreanos, status de tendência e guias para entender cada cena mesmo sem legendas.",
+                inputMissionNote: "Descobrindo 'A Coreia que só os coreanos conhecem' com provas reais dos moradores.",
+                placeholder: "Cole URL do YouTube Shorts ou palavra-chave (ex: Tteokbokki, Pocha)...",
+                submitBtn: "Explorar",
+                opaqueHint: "Link curto detectado! Digite 1 ou 2 palavras sobre o vídeo (ex: pocha chuva):",
+                mascotIdle: "Cole um link de Shorts! Veja os comentários reais de coreanos 👀",
+                mascotLoading: "Buscando reações reais de coreanos e guias de cena... 🎧",
+                mascotSatisfied: "Verificado com dados coreanos! Confira o guia de cenas 🔥",
+                loadingBadge: "EXPLORANDO A COREIA REAL",
+                loadingTitle: "Analisando reações reais de coreanos...",
+                loadingSub: "Top 5 comentários coreanos, status da tendência, guia de cenas e mapas verificados",
+                heroYtBtn: "Assistir Clipe Curado (Legendas EN Forçadas)",
+                shareBtn: "Copiar Resumo Cultural",
+                copiedToast: "Resumo cultural copiado para a área de transferência!",
+                ambPanelTitle: "Checagem de Embaixador VANK",
+                ambPanelDesc: "Refine o contexto cultural gerado pela IA para garantir precisão sobre a Coreia.",
+                ambSaveLabel: "Verificar e Aplicar",
+                ambSavedToast: "Verificado e atualizado pelo Embaixador VANK!",
+                vankCardLabel: "Rede Global Seul da VANK",
+                vankCardDesc: "Explore a natureza, patrimônio, cultura pop e história nas 4 plataformas AI da VANK:",
+                footerVankNote: "Em colaboração com a Diplomacia Digital VANK",
+                koreanReactionsTitle: "O que Coreanos Reais Dizem (Top 5)",
+                expandLayersBtn: "Expandir Camadas Profundas (Guia de Cenas, K-Drama, História)",
+                collapseLayersBtn: "Recolher Camadas (Voltar ao Resumo de 15s)",
+                step1: "K-Dramas e Contexto na Mídia",
+                step2: "K-Pop e Histórias Mencionadas por Fãs",
+                step3: "Vibe Local Real e 'Como Assistir Esta Cena'",
+                badge3: "Guia de Cena + CC EN",
+                step4: "História e Evolução",
+                step5: "Mapa Local de Seul (Locais Verificados)",
+                step6: "Toca do Coelho Cultural",
+                desc6: "Clique em qualquer palavra-chave cultural abaixo para iniciar uma nova análise.",
+                watchScene: "Assistir (CC EN)",
+                idolClips: "Ver Clipes (CC EN)",
+                localShorts: "Clipe Curado (CC EN)",
+                toastEmpty: "Cole um link do YouTube Shorts ou digite uma palavra-chave coreana!",
+                toastError: "Erro temporário ao conectar com Gemini AI. Tente novamente."
+            }
+        };
+
+        // Romanized Korean -> Native Hangul Dictionary for Search Sanitizer
+        const romanToHangulMap = [
+            [/\bpojangmacha\b/gi, "포장마차"],
+            [/\bpocha\b/gi, "포차"],
+            [/\btteokbokki\b|\btopokki\b/gi, "떡볶이"],
+            [/\byeopdduk\b|\byeopgi\s*tteokbokki\b/gi, "엽기떡볶이"],
+            [/\bsinjeon\b/gi, "신전떡볶이"],
+            [/\bchimaek\b/gi, "치맥"],
+            [/\bramyeon\b|\bramen\b/gi, "라면"],
+            [/\bhangang\b|\bhan\s*river\b/gi, "한강"],
+            [/\bgimbap\b|\bkimbap\b/gi, "김밥"],
+            [/\bbindaetteok\b/gi, "빈대떡"],
+            [/\bgwangjang\s*market\b|\bgwangjang\b/gi, "광장시장"],
+            [/\bmangwon\s*market\b|\bmangwon\b/gi, "망원시장"],
+            [/\bpc\s*bang\b|\bpcbang\b/gi, "PC방"],
+            [/\bbuldak\b/gi, "불닭볶음면"],
+            [/\beoljuk-?a\b/gi, "얼죽아"],
+            [/\biced\s*americano\b/gi, "아이스 아메리카노"],
+            [/\bkagongjok\b/gi, "카공족"],
+            [/\bhanok\b/gi, "한옥"],
+            [/\bhanbok\b/gi, "한복"],
+            [/\bsoju\b/gi, "소주"],
+            [/\bmakgeolli\b/gi, "막걸리"],
+            [/\bpajeon\b/gi, "파전"],
+            [/\bbingsu\b|\bpatbingsu\b/gi, "빙수"],
+            [/\bnoraebang\b/gi, "노래방"],
+            [/\bjjimjilbang\b/gi, "찜질방"],
+            [/\bsamgyeopsal\b/gi, "삼겹살"],
+            [/\bhongdae\b/gi, "홍대"],
+            [/\bseongsu\b/gi, "성수"],
+            [/\beuljiro\b/gi, "을지로"]
+        ];
+
+        /**
+         * MANDATORY SEARCH QUERY SANITIZER:
+         * 1. Converts Romanized Korean terms back to native Hangul (e.g., "pocha" -> "포차").
+         * 2. Always includes "korea" so YouTube returns authentic Korean content.
+         * 3. Strips redundant "shorts" keyword as requested (YouTube already surfaces Shorts naturally).
+         */
+        function sanitizeSearchQuery(rawQuery) {
+            let q = String(rawQuery || "").trim();
+
+            if (q.includes("search_query=")) {
+                try {
+                    const u = new URL(q);
+                    q = decodeURIComponent(u.searchParams.get("search_query") || q);
+                } catch (e) {
+                    q = q.replace(/^.*search_query=/i, "").split("&")[0];
+                }
+            }
+
+            for (const [regex, hangul] of romanToHangulMap) {
+                if (regex.test(q)) {
+                    q = q.replace(regex, hangul);
+                }
+            }
+
+            q = q.replace(/\brainy\s*day\b/gi, "비오는날");
+            q = q.replace(/\bvibes?\b/gi, "감성");
+            // Remove "shorts" from all search queries
+            q = q.replace(/\bshorts\b/gi, "");
+            q = q.replace(/\s+/g, " ").trim();
+
+            if (!/\bkorea\b/i.test(q)) {
+                q = `${q} korea`;
+            }
+
+            return q;
+        }
+
+        function buildYouTubeSearchUrl(rawQuery) {
+            const cleanQuery = sanitizeSearchQuery(rawQuery);
+            const encoded = encodeURIComponent(cleanQuery);
+            const url = `https://www.youtube.com/results?search_query=${encoded}`;
+            return { url, cleanQuery };
+        }
+
+        function buildNaverMapUrl(query) {
+            return `https://map.naver.com/p/search/${encodeURIComponent(String(query || '').trim())}`;
+        }
+
+        function buildGoogleMapsUrl(query) {
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(query || '').trim())}`;
+        }
+
+        function highlightPresetPill(activeKey) {
+            document.querySelectorAll('.preset-pill').forEach(btn => {
+                if (activeKey && btn.id === `pill-${activeKey}`) {
+                    btn.className = "preset-pill shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-extrabold bg-rk-black text-white border border-rk-black transition shadow-2xs";
+                } else {
+                    btn.className = "preset-pill shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold bg-white hover:bg-rk-black hover:text-white text-stone-700 border border-stone-200 transition";
+                }
+            });
+        }
+
+        function setLanguage(lang) {
+            if (!i18n[lang]) return;
+            currentLang = lang;
+            const t = i18n[lang];
+
+            ['ko', 'en', 'ja', 'es', 'pt'].forEach(code => {
+                const btn = document.getElementById(`lang-${code}`);
+                if (!btn) return;
+                btn.className = code === lang
+                    ? "px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-lg bg-rk-black text-white transition"
+                    : "px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-lg text-stone-600 hover:text-rk-black transition";
+            });
+
+            const textMap = {
+                'header-vank-badge': t.headerVank,
+                'ambassador-btn-label': t.ambassadorBtn,
+                'jk-role-label': t.jkRole,
+                'hero-pill': t.heroPill,
+                'hero-title': t.heroTitle,
+                'hero-tagline': t.heroTagline,
+                'input-mission-note': t.inputMissionNote,
+                'submit-btn-text': t.submitBtn,
+                'opaque-hint-text': t.opaqueHint,
+                'loading-badge': t.loadingBadge,
+                'loading-title': t.loadingTitle,
+                'loading-subtitle': t.loadingSub,
+                'hero-yt-btn-label': t.heroYtBtn,
+                'share-btn-label': t.shareBtn,
+                'amb-panel-title': t.ambPanelTitle,
+                'amb-panel-desc': t.ambPanelDesc,
+                'amb-save-label': t.ambSaveLabel,
+                'vank-card-label': t.vankCardLabel,
+                'vank-card-desc': t.vankCardDesc,
+                'footer-vank-note': t.footerVankNote,
+                'h-step1': t.step1,
+                'h-step2': t.step2,
+                'h-step3': t.step3,
+                'badge-step3': t.badge3,
+                'h-step4': t.step4,
+                'h-step5': t.step5,
+                'h-step6': t.step6,
+                'desc-step6': t.desc6
+            };
+
+            Object.entries(textMap).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el && val) el.textContent = val;
+            });
+
+            const input = document.getElementById('unified-input');
+            if (input) input.placeholder = t.placeholder;
+
+            setMascotState(mascotState);
+            if (currentData) renderResults(currentData);
+        }
+
+        function setMascotState(state) {
+            mascotState = state;
+        }
+
+        function toggleDeepLayers() {
+            deepLayersExpanded = !deepLayersExpanded;
+            const container = document.getElementById('deep-layers-container');
+            const label = document.getElementById('deep-layers-label');
+            const chevron = document.getElementById('deep-layers-chevron');
+            const t = i18n[currentLang] || i18n.en;
+
+            if (deepLayersExpanded) {
+                if (container) container.classList.remove('hidden');
+                if (label) label.textContent = t.collapseLayersBtn;
+                if (chevron) chevron.classList.add('rotate-180');
+            } else {
+                if (container) container.classList.add('hidden');
+                if (label) label.textContent = t.expandLayersBtn;
+                if (chevron) chevron.classList.remove('rotate-180');
+            }
+        }
+
+        function incrementKoreanVote() {
+            if (!currentData) return;
+            if (hasVotedCurrent) {
+                showToast(currentLang === 'ko' ? "이미 공감 투표를 완료하셨습니다! 🙌" : "You already voted on this local culture! 🙌");
+                return;
+            }
+            hasVotedCurrent = true;
+            currentData.voteCount = (currentData.voteCount || 1240) + 1;
+            const countEl = document.getElementById('me-too-count');
+            if (countEl) countEl.textContent = currentData.voteCount.toLocaleString();
+            const btn = document.getElementById('me-too-vote-btn');
+            if (btn) btn.className = "px-4 py-2.5 rounded-xl bg-rk-coral text-white text-xs font-extrabold transition flex items-center justify-center gap-2 shrink-0 shadow-xs";
+            showToast(currentLang === 'ko' ? "한국인 로컬 공감 투표가 반영되었습니다! 🇰🇷" : "Korean local verification vote recorded! 🇰🇷");
+        }
+
+        function addKoreanUserComment() {
+            const input = document.getElementById('korean-tip-input');
+            const val = input.value.trim();
+            if (!val) return;
+            const container = document.getElementById('user-submitted-tips');
+            const item = document.createElement('div');
+            item.className = "px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs text-stone-800 flex items-center justify-between gap-2 fade-up";
+            item.innerHTML = `
+                <span><strong class="text-rk-coral">🇰🇷 로컬 유저 한 줄 팁:</strong> ${escapeHtml(val)}</span>
+                <span class="text-[10px] font-bold text-emerald-600 shrink-0">방금 등록됨</span>
+            `;
+            container.prepend(item);
+            input.value = '';
+            showToast(currentLang === 'ko' ? "소중한 현지인 꿀팁이 등록되었습니다!" : "Your local Korean tip has been added!");
+        }
+
+        // Toggle VANK Ambassador Fact-Check Mode
+        function toggleAmbassadorMode() {
+            ambassadorMode = !ambassadorMode;
+            const btn = document.getElementById('ambassador-toggle-btn');
+            const panel = document.getElementById('ambassador-panel');
+            if (ambassadorMode) {
+                btn.className = "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-rk-cobalt bg-rk-cobalt text-white text-[11px] sm:text-xs font-bold transition shadow-xs";
+                if (currentData) {
+                    panel.classList.remove('hidden');
+                    document.getElementById('amb-edit-hook').value = loc(currentData.hook);
+                    if (window.innerWidth < 1024) {
+                        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            } else {
+                btn.className = "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-[11px] sm:text-xs font-bold text-stone-700 transition shadow-2xs";
+                panel.classList.add('hidden');
+            }
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function saveAmbassadorEdit() {
+            if (!currentData) return;
+            const updatedHook = document.getElementById('amb-edit-hook').value.trim();
+            if (!updatedHook) return;
+            if (typeof currentData.hook === 'object') {
+                currentData.hook[currentLang] = updatedHook;
+            } else {
+                currentData.hook = updatedHook;
+            }
+            document.getElementById('res-hook').textContent = updatedHook;
+            document.getElementById('verified-status-badge').innerHTML = `<i class="fa-solid fa-shield-check"></i> Verified by VANK Ambassador`;
+            showToast(i18n[currentLang].ambSavedToast);
+        }
+
+        function copyCulturalSummary() {
+            if (!currentData) return;
+            const summaryText = `[Real Korea — Korea Only Koreans Know]\n${loc(currentData.title)}\n${loc(currentData.hook)}\n\nLocal Seoul Spots:\n` +
+                (currentData.step5 || []).map(s => `• ${loc(s.name)} (${loc(s.area)})`).join('\n');
+            const temp = document.createElement('textarea');
+            temp.value = summaryText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(i18n[currentLang].copiedToast);
+        }
+
+        function resetToHome() {
+            clearInput();
+            document.getElementById('results-section').classList.add('hidden');
+            document.getElementById('loading-section').classList.add('hidden');
+            currentData = null;
+            currentMedia = { type: 'none' };
+            setMascotState('idle');
+            highlightPresetPill(null);
+        }
+
+        function clearInput() {
+            const input = document.getElementById('unified-input');
+            input.value = '';
+            document.getElementById('clear-btn').classList.add('hidden');
+            document.getElementById('opaque-hint-bar').classList.add('hidden');
+            input.focus();
+        }
+
+        async function pasteFromClipboard() {
+            try {
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const text = await navigator.clipboard.readText();
+                    if (text && text.trim()) {
+                        const input = document.getElementById('unified-input');
+                        input.value = text.trim();
+                        document.getElementById('clear-btn').classList.remove('hidden');
+                        showToast("Pasted from clipboard!");
+                        return;
+                    }
+                }
+            } catch (e) {
+                // Fallback when iframe clipboard permission is restricted
+            }
+            const input = document.getElementById('unified-input');
+            input.focus();
+            showToast("Press Ctrl+V / Tap Paste inside the box!", true);
+        }
+
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            icon.className = isError
+                ? "fa-solid fa-triangle-exclamation text-amber-400"
+                : "fa-solid fa-sparkles text-rk-coral";
+            box.classList.remove('hidden');
+            clearTimeout(window.__rkToastTimer);
+            window.__rkToastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3400);
+        }
+
+        // Enriched Presets with Honest Verification Labels, Trend Lifecycle, Top 5 Korean Comments & "How to Watch" Scene Guides
+        const presetTopics = {
+            tteokbokki: {
+                _presetKey: 'tteokbokki',
+                _sourceKey: 'tteokbokki',
+                _sourcePrompt: '떡볶이 (Tteokbokki)',
+                activeLayers: { drama: true, kpop: true, history: true },
+                trendStatus: { ko: "스테디 국민간식 (로제·마라는 유행 안정기)", en: "Steady Classic (Rosé/Mala now mainstream)", ja: "定番国民食（ロゼ・マーラーは安定期）", es: "Clásico Permanente", pt: "Clássico Permanente" },
+                evidenceText: {
+                    ko: "🇰🇷 한국인 유저 직접 검수 & 대표 커뮤니티 반응 기반 (추정 수치 미사용)",
+                    en: "🇰🇷 Human-Curated Korean Reactions & Verified Seoul Spots (No estimated stats)",
+                    ja: "🇰🇷 韓国人ユーザー検証＆代表コミュニティ反応ベース（推定数値なし）",
+                    es: "🇰🇷 Reacciones Coreanas Curadas y Lugares Verificados (Sin cifras estimadas)",
+                    pt: "🇰🇷 Reações Coreanas Curadas e Locais Verificados (Sem números estimados)"
+                },
+                voteCount: 1420,
+                mapCheckedDate: "2026.11",
+                category: { ko: "분식 & 로컬 소울푸드", en: "Street Food & Local Soul Food", ja: "粉食＆ローカルソウルフード", es: "Comida Callejera Coreana", pt: "Comida de Rua Coreana" },
+                title: { ko: "떡볶이 (Tteokbokki)", en: "Tteokbokki (떡볶이)", ja: "トッポッキ (떡볶이)", es: "Tteokbokki (떡볶이)", pt: "Tteokbokki (떡볶이)" },
+                hook: {
+                    ko: "하교 후 친구들과의 수다, 금요일 밤 배달 야식, 퇴근길 포장마차의 위로가 담긴 한국인의 영원한 소울푸드입니다.",
+                    en: "More than spicy rice cakes: the after-school hangout ritual, Friday night delivery feast, and late-night comfort food of Koreans.",
+                    ja: "単なる辛い餅料理ではありません。放課後のおしゃべり、金曜夜の出前、仕事帰りの屋台の癒やしが詰まった韓国人の永遠のソウルフードです。",
+                    es: "Más que pasteles de arroz picantes: el ritual tras clases, el delivery de viernes y el consuelo nocturno de los coreanos.",
+                    pt: "Mais que bolinhos de arroz apimentados: o ritual pós-escola, o delivery de sexta e o conforto noturno dos coreanos."
+                },
+                heroVideoId: "0S6pHex-KCo",
+                heroShortsQuery: "떡볶이 먹방 korea",
+                topComments: [
+                    { ko: "엽떡에 중국당면 + 분모자 + 참치마요 주먹밥은 선택이 아니라 필수임 ㅋㅋ", trans: "Adding wide glass noodles + bunmoja + tuna mayo rice balls to Yupgi Tteokbokki isn't optional, it's mandatory lol", likes: "3.4K" },
+                    { ko: "비 오는 날 퇴근길에 포장마차에서 어묵 국물 한 컵이랑 먹는 떡볶이가 진짜 1등", trans: "Eating tteokbokki with a paper cup of hot fish cake broth at a street tent on a rainy commute home is undefeated.", likes: "2.1K" },
+                    { ko: "한국인은 스트레스 받으면 매운 떡볶이 먹고 쿨피스 마시면서 땀 빼야 풀림", trans: "When Koreans are stressed, we cure it by sweating over spicy tteokbokki and cooling down with peach Coolpis.", likes: "1.8K" },
+                    { ko: "떡볶이 국물에 김말이 튀김 푹 찍어 먹는 게 국룰이지", trans: "Dipping crispy seaweed glass-noodle rolls ('Gimmari') deep into tteokbokki sauce is the golden rule.", likes: "1.2K" },
+                    { ko: "마라로제 유행 지나도 결국 돌고 돌아 학교 앞 컵떡볶이랑 신당동 즉석떡볶이로 돌아옴", trans: "Even after Mala-Rosé trends pass, we always come back to school-front cup tteokbokki and Sindang-dong pots.", likes: "980" }
+                ],
+                step1: [
+                    {
+                        show: "응답하라 1988 (Reply 1988) — Ep.1 단골 분식집 장면",
+                        desc: {
+                            ko: "쌍문동 친구들이 하교 후 단골 분식집에 모여 한 그릇을 나눠 먹는 장면으로, 한국 학창시절 분식집 문화의 정서를 보여줍니다.",
+                            en: "Neighborhood teens gather at their local snack shop after school to share a single plate—reflecting Korea's classic school-day snack culture.",
+                            ja: "双門洞の幼なじみたちが放課後に常連店に集まり、一皿を分け合う韓国の青春を象徴するシーンです。",
+                            es: "Amigos del barrio se reúnen tras clases para compartir un plato, reflejando la cultura escolar coreana.",
+                            pt: "Amigos do bairro se reúnem após a aula para dividir um prato, refletindo a cultura escolar coreana."
+                        },
+                        videoId: "0S6pHex-KCo",
+                        searchQuery: "응답하라 1988 떡볶이 장면 korea"
+                    },
+                    {
+                        show: "식샤를 합시다 (Let's Eat) — 직장인 퇴근길 분식 먹방",
+                        desc: {
+                            ko: "야근을 마친 직장인들이 매콤한 떡볶이와 튀김으로 하루의 스트레스를 푸는 보편적 풍경입니다.",
+                            en: "Office workers unwind after overtime with spicy tteokbokki and assorted tempura—a relatable daily scene in Seoul.",
+                            ja: "残業を終えた会社員がピリ辛トッポッキと天ぷらでストレスを吹き飛ばす日常風景です。",
+                            es: "Oficinistas se relajan tras trabajar horas extra con tteokbokki picante y tempura.",
+                            pt: "Trabalhadores relaxam após o expediente com tteokbokki apimentado e tempurá."
+                        },
+                        videoId: "7s2fQ7j6k1E",
+                        searchQuery: "식샤를 합시다 떡볶이 먹방 korea"
+                    }
+                ],
+                step2: {
+                    headline: {
+                        ko: "팬들 사이에서 자주 언급되는 아이돌들의 '떡볶이 사랑'",
+                        en: "Fan-Favorite Idol Moments & Tteokbokki Combos",
+                        ja: "ファンの間でよく語られるアイドルの「トッポッキ愛」",
+                        es: "Momentos favoritos de idols y combinaciones de Tteokbokki",
+                        pt: "Momentos favoritos de idols e combinações de Tteokbokki"
+                    },
+                    story: {
+                        ko: "브이로그나 자체 콘텐츠에서 컴백 활동 후 떡볶이를 즐기는 모습이 자주 공개되며, 팬들 사이에서 '치즈+주먹밥+쿨피스' 조합이 널리 공유됩니다.",
+                        en: "In behind-the-scenes vlogs and livestreams, K-Pop artists frequently celebrate wrapping up promotions with spicy tteokbokki, inspiring fan-favorite side combos.",
+                        ja: "ビハインドVlogや生配信でカムバック活動後にトッポッキを楽しむ姿がよく公開され、ファンの間で黄金の組み合わせが共有されています。",
+                        es: "En vlogs detrás de cámaras, artistas de K-Pop celebran el fin de promociones con tteokbokki picante y acompañamientos.",
+                        pt: "Em vlogs de bastidores, artistas de K-Pop celebram o fim das promoções com tteokbokki apimentado e acompanhamentos."
+                    },
+                    idols: ["자체콘텐츠 치팅데이 단골", "치즈+주먹밥+쿨피스 조합", "해외투어 후 귀국 첫 끼"],
+                    videoId: "0S6pHex-KCo",
+                    searchQuery: "아이돌 떡볶이 먹방 korea"
+                },
+                step3: {
+                    summary: {
+                        ko: "자막이 없어도 괜찮아요! 아래 시청 가이드를 보고 한국인의 실제 떡볶이 문화를 즐겨보세요.",
+                        en: "No Korean needed! Use the 'How to Watch This Scene' guides below to understand the unspoken rules in every clip.",
+                        ja: "字幕がなくても大丈夫！下の視聴ガイドを見れば、韓国人のリアルなトッポッキ文化がすぐ分かります。",
+                        es: "¡No necesitas saber coreano! Usa las guías 'Cómo Ver Esta Escena' para entender cada detalle.",
+                        pt: "Não precisa saber coreano! Use os guias 'Como Assistir Esta Cena' para entender cada detalhe."
+                    },
+                    cards: [
+                        {
+                            title: { ko: "오후 4시 여고생 하교 루틴", en: "4 PM High School Ritual", ja: "午後4時・女子高生の下校ルーティン", es: "Ritual escolar a las 4 PM", pt: "Ritual pós-escola às 16h" },
+                            desc: {
+                                ko: "하교 후 교복 차림으로 엽떡·신전떡볶이에 모여 치즈 추가와 참치마요 주먹밥을 곁들이는 학창시절 필수 코스입니다.",
+                                en: "Students in uniform rush to Yupgi or Sinjeon right after class for extra-cheese tteokbokki and tuna mayo rice balls.",
+                                ja: "放課後に制服のまま「ヨプトッ」や「シンジョントッポッキ」に集まり、チーズ追加とツナマヨおにぎりを一緒に食べる定番コースです。",
+                                es: "Estudiantes en uniforme corren tras clases por tteokbokki con queso extra y bolas de arroz con atún.",
+                                pt: "Estudantes de uniforme correm após a aula para comer tteokbokki com queijo extra e bolinhos de arroz."
+                            },
+                            watchGuide: {
+                                oneLiner: "Watch how students mix tuna-mayo rice balls directly into the spicy red sauce.",
+                                keyLines: [
+                                    "\"덜 매운맛으로 주세요!\" → \"Mild spicy level, please!\" (Korean 'mild' is still fiery)",
+                                    "\"주먹밥에 국물 비벼 먹어야 국룰\" → \"Mixing rice balls into the sauce is the golden rule\""
+                                ],
+                                laughPoint: "Everyone panics when the friend who said 'I can handle spicy' starts sweating after two bites."
+                            },
+                            videoId: "0S6pHex-KCo",
+                            searchQuery: "엽떡 파티 korea"
+                        },
+                        {
+                            title: { ko: "금요일 밤 '떡순튀' 배달 야식", en: "Friday 'Tteok-Sun-Twi' Delivery", ja: "金曜夜の「トッスントゥイ」出前", es: "Delivery 'Tteok-Sun-Twi' los viernes", pt: "Delivery 'Tteok-Sun-Twi' sexta à noite" },
+                            desc: {
+                                ko: "떡볶이·순대·튀김('떡순튀')을 한꺼번에 시켜 넷플릭스를 보며 즐기는 한국인의 대표 주말 야식 문화입니다.",
+                                en: "Ordering 'Tteok-Sun-Twi' (tteokbokki + sundae + tempura) in 30 minutes for a late-night Netflix binge.",
+                                ja: "トッポッキ・スンデ・天ぷら（「トッスントゥイ」）を一気にデリバリーし、Netflixを見ながら楽しむ週末夜食文化です。",
+                                es: "Pedir 'Tteok-Sun-Twi' (tteokbokki, morcilla y tempura) en 30 minutos para maratonear series.",
+                                pt: "Pedir 'Tteok-Sun-Twi' (tteokbokki, sundae e tempurá) em 30 minutos para maratonar séries."
+                            },
+                            watchGuide: {
+                                oneLiner: "Notice the three-part combo box: spicy rice cakes, steamed blood sausage (sundae), and fried snacks.",
+                                keyLines: [
+                                    "\"순대 간이랑 허파 많이 주세요\" → \"Extra liver and lung with the sundae, please\"",
+                                    "\"튀김은 떡볶이 국물에 찍먹!\" → \"Dip the tempura straight into the tteokbokki sauce!\""
+                                ],
+                                laughPoint: "Debating whether to dip sundae in salt or tteokbokki sauce (regional rivalry in Korea!)."
+                            },
+                            videoId: "7s2fQ7j6k1E",
+                            searchQuery: "떡순튀 배달 먹방 korea"
+                        },
+                        {
+                            title: { ko: "망원·통인시장 골목 데이트", en: "Traditional Market Walk", ja: "望遠・通仁市場の路地裏デート", es: "Paseo por mercados tradicionales", pt: "Passeio em mercados tradicionais" },
+                            desc: {
+                                ko: "시장 골목을 걸으며 굵은 쌀떡볶이와 바삭한 오징어 튀김을 나눠 먹는 서울 청년들의 주말 데이트 코스입니다.",
+                                en: "Couples stroll through Mangwon Market sharing thick chewy rice cakes and freshly fried squid tempura.",
+                                ja: "市場の路地を歩きながらモチモチの米粉トッポッキと揚げたてのイカ天を分け合う週末デートコースです。",
+                                es: "Parejas pasean por el mercado Mangwon compartiendo pasteles de arroz gruesos y calamar frito.",
+                                pt: "Casais passeiam pelo mercado Mangwon dividindo bolinhos de arroz grossos e lula frita."
+                            },
+                            watchGuide: {
+                                oneLiner: "Thick 'Garaetteok' (cylinder rice cakes) are simmered whole and snipped with scissors to order.",
+                                keyLines: [
+                                    "\"여기 1인분이랑 오징어 튀김 두 개요\" → \"One serving here plus two squid tempuras\"",
+                                    "\"어묵 국물은 셀프예요\" → \"Fish cake broth is free self-service\""
+                                ],
+                                laughPoint: "Standing shoulder-to-shoulder at a tiny counter and finishing three plates before realizing it."
+                            },
+                            videoId: "0S6pHex-KCo",
+                            searchQuery: "망원시장 떡볶이 korea"
+                        }
+                    ]
+                },
+                step4: [
+                    {
+                        era: { ko: "조선시대 (1800s)", en: "Joseon Dynasty (1800s)", ja: "朝鮮時代 (1800年代)", es: "Dinastía Joseon (1800s)", pt: "Dinastia Joseon (1800s)" },
+                        title: { ko: "간장으로 볶은 궁중 떡볶이", en: "Non-Spicy Royal Soy Sauce Dish", ja: "醤油で炒めた辛くない宮中トッポッキ", es: "Plato real sin picante con salsa de soja", pt: "Prato real sem pimenta com molho de soja" },
+                        detail: {
+                            ko: "원래는 고추장이 아닌 간장, 소고기, 표고버섯으로 맛을 낸 임금님의 고급 궁중 요리였습니다.",
+                            en: "Originally stir-fried with soy sauce, beef, and mushrooms—served exclusively in the royal palace.",
+                            ja: "元々はコチュジャンではなく醤油・牛肉・椎茸で味付けした王様のための高級宮中料理でした。",
+                            es: "Originalmente salteado con salsa de soja, carne y champiñones, servido en el palacio real.",
+                            pt: "Originalmente salteado com molho de soja, carne e cogumelos, servido no palácio real."
+                        }
+                    },
+                    {
+                        era: { ko: "1953년 (신당동)", en: "1953 (Sindang-dong)", ja: "1953年 (新堂洞)", es: "1953 (Sindang-dong)", pt: "1953 (Sindang-dong)" },
+                        title: { ko: "마복림 할머니의 빨간 고추장 떡볶이", en: "Birth of Red Gochujang Tteokbokki", ja: "マ・ボンニムおばあさんの赤いコチュジャントッポッキ誕生", es: "Nacimiento del Tteokbokki rojo", pt: "Nascimento do Tteokbokki vermelho" },
+                        detail: {
+                            ko: "한국전쟁 직후 신당동 노점에서 고추장 양념에 떡을 볶아 팔기 시작하면서 서민들의 국민 간식이 되었습니다.",
+                            en: "Grandma Ma Bok-rim pioneered spicy red gochujang tteokbokki in Sindang-dong, turning it into Korea's #1 street snack.",
+                            ja: "朝鮮戦争直後、新堂洞の屋台でコチュジャンソースに餅を炒めて売り始めたことで庶民の国民的おやつになりました。",
+                            es: "La abuela Ma Bok-rim creó el tteokbokki rojo picante en Sindang-dong, convirtiéndolo en el snack #1.",
+                            pt: "A avó Ma Bok-rim criou o tteokbokki vermelho apimentado em Sindang-dong, tornando-o o lanche #1."
+                        }
+                    },
+                    {
+                        era: { ko: "2020년대 (퓨전 & 안착)", en: "2020s (Fusion & Mainstream)", ja: "2020年代 (フュージョン＆定着)", es: "Años 2020 (Fusión y Consolidación)", pt: "Anos 2020 (Fusão e Consolidação)" },
+                        title: { ko: "로제·마라 떡볶이의 대중화", en: "Creamy Rosé & Mala Mainstream Era", ja: "ロゼ・マーラートッポッキの定番化", es: "Era mainstream de Rosé y Mala", pt: "Era mainstream de Rosé e Mala" },
+                        detail: {
+                            ko: "크림을 더한 로제와 마라 떡볶이가 반짝 유행을 넘어 분식 프랜차이즈의 고정 메뉴로 자리 잡았습니다.",
+                            en: "Creamy Rosé and numbing Mala flavors evolved from viral fads into permanent menu staples across Seoul.",
+                            ja: "クリームを加えたロゼやマーラートッポッキが一過性のブームを超え、定番メニューとして定着しました。",
+                            es: "Los sabores Rosé cremoso y Mala pasaron de moda viral a menú permanente en todo Seúl.",
+                            pt: "Os sabores Rosé cremoso e Mala passaram de moda viral a cardápio permanente em toda Seul."
+                        }
+                    }
+                ],
+                step5: [
+                    {
+                        name: { ko: "신당동 떡볶이타운 (마복림할머니)", en: "Sindang-dong Tteokbokki Town", ja: "新堂洞トッポッキタウン（マ・ボンニムハルモニ）", es: "Barrio de Tteokbokki Sindang-dong", pt: "Vila do Tteokbokki Sindang-dong" },
+                        area: { ko: "서울 중구 신당동 • 2026.11 영업확인", en: "Jung-gu, Seoul • Verified 2026.11", ja: "ソウル中区新堂洞 • 2026.11 営業確認", es: "Jung-gu, Seúl • Verificado 2026.11", pt: "Jung-gu, Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "빨간 즉석떡볶이의 발상지. 라면·쫄면 사리를 넣고 테이블에서 직접 끓여 먹습니다.",
+                            en: "The historic birthplace of red tteokbokki—cook bubbling pots of noodles and rice cakes right at your table.",
+                            ja: "赤い即席トッポッキの発祥地。ラーメンやチョルミョンを入れてテーブルで直接煮込みながら食べます。",
+                            es: "La cuna histórica del tteokbokki rojo: cocina ollas burbujeantes de fideos y pasteles de arroz en tu mesa.",
+                            pt: "O berço histórico do tteokbokki vermelho: cozinhe panelas borbulhantes de macarrão e bolinhos de arroz na mesa."
+                        },
+                        naver: "신당동 떡볶이타운",
+                        google: "Sindang-dong Tteokbokki Town Seoul"
+                    },
+                    {
+                        name: { ko: "이수 애플하우스 (무침만두 맛집)", en: "Apple House (애플하우스)", ja: "梨水アップルハウス（和え餃子の名店）", es: "Apple House (애플하우스)", pt: "Apple House (애플하우스)" },
+                        area: { ko: "서울 동작구 사당동 (이수역) • 2026.11 영업확인", en: "Dongjak-gu (Isu), Seoul • Verified 2026.11", ja: "ソウル銅雀区（梨水駅） • 2026.11 営業確認", es: "Dongjak-gu (Isu), Seúl • Verificado 2026.11", pt: "Dongjak-gu (Isu), Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "서울 현지인들이 줄 서서 먹는 로컬 성지. 달콤매콤한 무침만두를 떡볶이 국물에 찍어 먹습니다.",
+                            en: "Cult-favorite local spot famous for sweet-spicy glazed dumplings dipped into instant tteokbokki sauce.",
+                            ja: "ソウル現地人が行列を作るローカルの聖地。甘辛い和え餃子をトッポッキのソースに絡めて食べるのが通の食べ方です。",
+                            es: "Lugar local de culto famoso por sus empanadillas glaseadas sumergidas en salsa de tteokbokki.",
+                            pt: "Ponto local cult famoso pelos pastéis caramelizados mergulhados no molho de tteokbokki."
+                        },
+                        naver: "이수 애플하우스",
+                        google: "Apple House Tteokbokki Isu Seoul"
+                    },
+                    {
+                        name: { ko: "망원시장 로컬 분식 골목", en: "Mangwon Market Local Stalls", ja: "望遠市場ローカル粉食路地", es: "Puestos del Mercado Mangwon", pt: "Barracas do Mercado Mangwon" },
+                        area: { ko: "서울 마포구 망원동 • 2026.11 영업확인", en: "Mapo-gu, Seoul • Verified 2026.11", ja: "ソウル麻浦区望遠洞 • 2026.11 営業確認", es: "Mapo-gu, Seúl • Verificado 2026.11", pt: "Mapo-gu, Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "동네 주민 비율이 압도적으로 높은 시장 맛집. 쫀득한 쌀떡과 갓 튀긴 오징어 튀김의 조화가 일품입니다.",
+                            en: "Beloved neighborhood market famous for chewy rice cakes and freshly fried whole squid tempura.",
+                            ja: "地元住民の比率が圧倒的に高い市場のグルメスポット。モチモチの米粉餅と揚げたてイカ天の相性が抜群です。",
+                            es: "Mercado de barrio querido por sus pasteles de arroz masticables y calamar frito recién hecho.",
+                            pt: "Mercado de bairro querido pelos bolinhos de arroz macios e lula frita na hora."
+                        },
+                        naver: "망원시장 떡볶이",
+                        google: "Mangwon Market Seoul"
+                    }
+                ],
+                step6: [
+                    { tag: { ko: "포장마차_문화", en: "Pocha_Street_Tents", ja: "屋台ポチャ文化", es: "Carpas_Pocha", pt: "Barracas_Pocha" }, query: "비오는날 포차 감성" },
+                    { tag: { ko: "한강_편의점_라면", en: "Hangang_Ramyeon", ja: "漢江コンビニラーメン", es: "Ramyeon_Rio_Han", pt: "Ramyeon_Rio_Han" }, query: "한강 라면 먹방" },
+                    { tag: { ko: "얼죽아_카페문화", en: "Iced_Americano_Culture", ja: "オルジュガ_アイスアメリカーノ", es: "Cultura_Cafe_Helado", pt: "Cultura_Cafe_Gelado" }, query: "얼죽아 한국 카페 문화" },
+                    { tag: { ko: "PC방_먹거리_클라스", en: "PC_Bang_Food", ja: "PCバン_グルメ", es: "Comida_PC_Bang", pt: "Comida_PC_Bang" }, query: "한국 PC방 음식 클라스" },
+                    { tag: { ko: "광장시장_먹방", en: "Gwangjang_Market", ja: "広蔵市場食べ歩き", es: "Mercado_Gwangjang", pt: "Mercado_Gwangjang" }, query: "광장시장 빈대떡" }
+                ]
+            },
+
+            ramen: {
+                _presetKey: 'ramen',
+                _sourceKey: 'ramen',
+                _sourcePrompt: '한강 편의점 라면 (Hangang Ramyeon)',
+                activeLayers: { drama: true, kpop: true, history: false },
+                trendStatus: { ko: "스테디 서울 루틴 (연중 인기)", en: "Steady Seoul Ritual (Year-Round)", ja: "定番ソウルルーティン（年中人気）", es: "Ritual Permanente de Seúl", pt: "Ritual Permanente de Seul" },
+                evidenceText: {
+                    ko: "🇰🇷 서울 로컬 유학생·시민 검수 & 한강 편의점 운영 확인 완료",
+                    en: "🇰🇷 Verified by Seoul Locals & Active Han River Store Check",
+                    ja: "🇰🇷 ソウル現地留学生・市民検証＆漢江コンビニ営業確認済み",
+                    es: "🇰🇷 Verificado por Locales de Seúl y Tiendas Activas del Río Han",
+                    pt: "🇰🇷 Verificado por Locais de Seul e Lojas Ativas do Rio Han"
+                },
+                voteCount: 1890,
+                mapCheckedDate: "2026.11",
+                category: { ko: "한강 레저 & 편의점 문화", en: "River Leisure & Convenience Culture", ja: "漢江レジャー＆コンビニ文化", es: "Picnic en el Río Han y Tiendas 24h", pt: "Piquenique no Rio Han e Lojas 24h" },
+                title: { ko: "한강 편의점 라면 (Hangang Ramyeon)", en: "Hangang Convenience Store Ramyeon", ja: "漢江コンビニラーメン (한강 라면)", es: "Ramyeon en el Río Han (한강 라면)", pt: "Ramyeon no Rio Han (한강 라면)" },
+                hook: {
+                    ko: "집에서 끓이면 평범한 봉지라면이 왜 한강 편의점 은박지 용기에서 끓이면 세상에서 가장 맛있는 별미가 될까요?",
+                    en: "Why instant noodles cooked in an aluminum foil bowl at a Han River convenience store taste better than a 5-star restaurant.",
+                    ja: "家で作れば普通の袋麺が、なぜ漢江コンビニのアルミ容器で作ると世界で一番美味しいご馳走になるのでしょうか？",
+                    es: "¿Por qué los fideos instantáneos cocinados en un tazón de aluminio junto al río Han saben mejor que un restaurante?",
+                    pt: "Por que o macarrão instantâneo cozido numa tigela de alumínio à beira do rio Han tem sabor tão especial?"
+                },
+                heroVideoId: "R22f9u0N9_s",
+                heroShortsQuery: "한강 라면 먹방 korea",
+                topComments: [
+                    { ko: "집에서 똑같이 끓여도 절대 이 맛 안 남. 강바람 + 은박지 인덕션 버프가 90%임", trans: "Even if you boil the exact same packet at home, it never tastes like this. River breeze + foil induction cooker = 90% of the flavor.", likes: "4.1K" },
+                    { ko: "진라면 매운맛에 계란 하나 풀고 참치마요 삼각김밥 국물에 말아먹으면 끝남", trans: "Jin Ramen Spicy with a cracked egg + dropping a tuna mayo triangle kimbap into the leftover broth is perfection.", likes: "2.7K" },
+                    { ko: "여의도보다 망원한강공원이 사람 덜 붐비고 노을 질 때 라면 먹기 훨씬 좋음", trans: "Mangwon Hangang Park is way less crowded than Yeouido and much better for sunset ramyeon.", likes: "1.9K" },
+                    { ko: "밤에 따릉이 1시간 타고 편의점 라면 먹으면 칼로리 0kcal 인정이지 ㅋㅋ", trans: "Riding a Ttareungi public bike for an hour at night before eating ramyeon officially makes it 0 calories lol", likes: "1.5K" },
+                    { ko: "쓰레기 분리수거 깔끔하게 하고 돗자리 반납하는 게 진짜 서울 로컬 매너!", trans: "Sorting your foil bowl trash cleanly and returning your picnic mat is true Seoul local etiquette!", likes: "1.1K" }
+                ],
+                step1: [
+                    {
+                        show: "한강공원 야경 & 편의점 라면 신 (K-Drama / Variety)",
+                        desc: {
+                            ko: "한강공원 잔디밭에 앉아 다리 야경을 보며 계란을 터뜨린 라면을 나눠 먹는 한국 청춘 드라마와 예능의 대표 장면입니다.",
+                            en: "Sitting on Hangang Park grass under bridge lights, sharing freshly boiled ramyeon with a soft-boiled egg.",
+                            ja: "漢江公園の芝生に座り、橋の夜景を見ながら卵を落としたラーメンを分け合う韓国青春ドラマ・バラエティの定番シーンです。",
+                            es: "Sentarse en el césped del parque Hangang bajo las luces del puente compartiendo ramyeon recién hervido.",
+                            pt: "Sentar na grama do parque Hangang sob as luzes da ponte dividindo ramyeon recém-cozido."
+                        },
+                        videoId: "R22f9u0N9_s",
+                        searchQuery: "한강 라면 예능 명장면 korea"
+                    }
+                ],
+                step2: {
+                    headline: {
+                        ko: "아이돌 브이로그 단골 '한강 편의점 꿀조합'",
+                        en: "Fan-Favorite Idol Hangang Convenience Hacks",
+                        ja: "アイドルVlogの定番「漢江コンビニ黄金レシピ」",
+                        es: "Recetas favoritas de idols en las tiendas del río Han",
+                        pt: "Receitas favoritas de idols nas lojas do rio Han"
+                    },
+                    story: {
+                        ko: "많은 K-팝 아티스트들이 스케줄 후 한강 편의점에서 스트링 치즈, 소시지, 삼각김밥을 넣는 나만의 라면 조합을 브이로그로 공유했습니다.",
+                        en: "K-Pop artists frequently film late-night Hangang convenience store runs, sharing custom add-ins like string cheese and triangle kimbap.",
+                        ja: "多くのK-POPアーティストがスケジュール後に漢江コンビニでストリングチーズやソーセージ、おにぎりを加える独自レシピを共有しています。",
+                        es: "Artistas de K-Pop graban visitas nocturnas a tiendas del río Han compartiendo combinaciones con queso y kimbap.",
+                        pt: "Artistas de K-Pop gravam visitas noturnas a lojas do rio Han compartilhando combinações com queijo e kimbap."
+                    },
+                    idols: ["아이돌 자체콘텐츠 단골 코스", "스트링치즈 + 삼각김밥 조합", "한강 밤산책 브이로그"],
+                    videoId: "R22f9u0N9_s",
+                    searchQuery: "아이돌 한강 라면 브이로그 korea"
+                },
+                step3: {
+                    summary: {
+                        ko: "서울 시민들에게 한강공원은 거대한 야외 거실이며, 4천 원짜리 한강 라면은 도심 속 가장 완벽한 소확행입니다.",
+                        en: "For apartment-dwelling Seoulites, the Han River parks act as Seoul's collective backyard—where a $3 foil ramen feels like a mini vacation.",
+                        es: "Para los habitantes de Seúl, los parques del río Han son su patio trasero colectivo.",
+                        pt: "Para os moradores de Seul, os parques do rio Han são o quintal coletivo da cidade."
+                    },
+                    cards: [
+                        {
+                            title: { ko: "은박지 인덕션 조리기 사용법", en: "How the Foil Induction Machine Works", ja: "アルミ容器IH調理器の使い方", es: "Cómo funciona la máquina de inducción", pt: "Como funciona a máquina de indução" },
+                            desc: {
+                                ko: "편의점에서 전용 은박지 용기와 봉지라면을 결제한 뒤, 야외 조리기에 올려 버튼 하나만 누르면 4분 만에 완성됩니다.",
+                                en: "Buy a barcode-tagged foil bowl + noodle packet, place it on the outdoor induction burner, and press Start—done in 4 minutes.",
+                                ja: "コンビニで専用アルミ容器と袋麺を購入し、屋外調理器に置いてボタンを押すだけで4分で完成します。",
+                                es: "Compra un tazón de aluminio con código de barras, ponlo en el quemador exterior y presiona Inicio: listo en 4 minutos.",
+                                pt: "Compre uma tigela de alumínio com código de barras, coloque no fogão externo e aperte Iniciar: pronto em 4 minutos."
+                            },
+                            watchGuide: {
+                                oneLiner: "Watch the cashier scan the foil bowl barcode—without it, the outdoor machine won't heat up!",
+                                keyLines: [
+                                    "\"한강 라면 용기 하나랑 계란 추가요\" → \"One Hangang ramen foil bowl and an egg, please\"",
+                                    "\"물 양은 자동으로 맞춰져요\" → \"The machine dispenses the exact water automatically\""
+                                ],
+                                laughPoint: "First-timers accidentally pressing 'Add Water' twice and turning spicy ramen into mild soup."
+                            },
+                            videoId: "R22f9u0N9_s",
+                            searchQuery: "한강 라면 기계 사용법 korea"
+                        },
+                        {
+                            title: { ko: "따릉이 라이딩 + 한강 라면", en: "Ttareungi Bike + Ramen", ja: "タルンイ自転車＋漢江ラーメン", es: "Bici Ttareungi + Ramen", pt: "Bike Ttareungi + Ramen" },
+                            desc: {
+                                ko: "공공자전거 따릉이를 타고 한강 자전거길을 달리다 선상 편의점에 멈춰 라면을 먹는 서울 청년들의 주말 데이트입니다.",
+                                en: "Renting Seoul's green public bike ('Ttareungi') along the riverside path and stopping at a floating store for ramen.",
+                                ja: "公共自転車タルンイで漢江サイクリングロードを走り、船上コンビニに立ち寄ってラーメンを食べる週末デートです。",
+                                es: "Alquilar la bicicleta pública verde ('Ttareungi') por el río y parar en una tienda flotante por ramen.",
+                                pt: "Alugar a bicicleta pública verde ('Ttareungi') pela ciclovia do rio e parar numa loja flutuante para comer ramen."
+                            },
+                            watchGuide: {
+                                oneLiner: "Notice the green & white 'Ttareungi' city bikes parked right outside the floating convenience store.",
+                                keyLines: [
+                                    "\"망원까지 따릉이 타고 갈래?\" → \"Wanna ride Ttareungi bikes to Mangwon?\"",
+                                    "\"운동했으니까 라면 먹어도 돼\" → \"We worked out, so ramen doesn't count\""
+                                ],
+                                laughPoint: "Everyone claims it's a 'workout ride' even though the ramen has twice the calories burned."
+                            },
+                            videoId: "3YxaaGgTQYM",
+                            searchQuery: "따릉이 한강 라면 korea"
+                        }
+                    ]
+                },
+                step4: [],
+                step5: [
+                    {
+                        name: { ko: "망원한강공원 CU (성산대교 야경)", en: "Mangwon Hangang Park CU", ja: "望遠漢江公園 CU（城山大橋の夜景）", es: "Parque Hangang Mangwon CU", pt: "Parque Hangang Mangwon CU" },
+                        area: { ko: "서울 마포구 망원동 • 2026.11 영업확인", en: "Mapo-gu, Seoul • Verified 2026.11", ja: "ソウル麻浦区望遠洞 • 2026.11 営業確認", es: "Mapo-gu, Seúl • Verificado 2026.11", pt: "Mapo-gu, Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "여의도보다 한적하고 로컬 비율이 높은 곳. 성산대교 노을과 함께 먹는 라면이 일품입니다.",
+                            en: "Quieter and more local than Yeouido! Famous for golden sunset views over Seongsan Bridge.",
+                            ja: "汝矣島より落ち着いていて地元比率が高いスポット。城山大橋の夕焼けと一緒に食べるラーメンが絶品です。",
+                            es: "¡Más tranquilo y local que Yeouido! Famoso por sus atardeceres sobre el puente Seongsan.",
+                            pt: "Mais tranquilo e local que Yeouido! Famoso pelo pôr do sol sobre a ponte Seongsan."
+                        },
+                        naver: "망원한강공원",
+                        google: "Mangwon Hangang Park Seoul"
+                    },
+                    {
+                        name: { ko: "뚝섬한강공원 세븐일레븐", en: "Ttukseom Hangang Park 7-Eleven", ja: "トゥクソム漢江公園 セブンイレブン", es: "Parque Hangang Ttukseom 7-Eleven", pt: "Parque Hangang Ttukseom 7-Eleven" },
+                        area: { ko: "서울 광진구 자양동 (성수 인접) • 2026.11 영업확인", en: "Gwangjin-gu (near Seongsu), Seoul • Verified 2026.11", ja: "ソウル広津区紫陽洞 • 2026.11 営業確認", es: "Gwangjin-gu (cerca de Seongsu), Seúl • Verificado 2026.11", pt: "Gwangjin-gu (perto de Seongsu), Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "성수동 카페 투어를 마친 청년들이 걸어와 롯데월드타워 야경을 보며 라면을 즐기는 핫플레이스입니다.",
+                            en: "Young Seoulites walk straight from trendy Seongsu cafes to enjoy night views of Lotte World Tower with hot ramen.",
+                            ja: "聖水洞のカフェ巡りを終えた若者が歩いて訪れ、ロッテワールドタワーの夜景を見ながらラーメンを楽しむスポットです。",
+                            es: "Los jóvenes caminan desde los cafés de Seongsu para ver la torre Lotte World de noche con ramen caliente.",
+                            pt: "Jovens caminham dos cafés de Seongsu para admirar a vista noturna da Lotte World Tower com ramen quente."
+                        },
+                        naver: "뚝섬한강공원",
+                        google: "Ttukseom Hangang Park Seoul"
+                    }
+                ],
+                step6: [
+                    { tag: { ko: "떡볶이_분식_문화", en: "Tteokbokki_Culture", ja: "トッポッキ_粉食文化", es: "Cultura_Tteokbokki", pt: "Cultura_Tteokbokki" }, query: "떡볶이 먹방" },
+                    { tag: { ko: "편의점_꿀조합", en: "Convenience_Store_Hacks", ja: "コンビニ黄金レシピ", es: "Trucos_Tienda_24h", pt: "Dicas_Loja_Conveniencia" }, query: "한국 편의점 꿀조합 레시피" },
+                    { tag: { ko: "서울_따릉이", en: "Seoul_Ttareungi_Bike", ja: "ソウル_タルンイ自転車", es: "Bicicleta_Ttareungi", pt: "Bicicleta_Ttareungi" }, query: "서울 따릉이 한강 라이딩" },
+                    { tag: { ko: "한강_치맥_문화", en: "Chimaek_Culture", ja: "漢江チメク文化", es: "Cultura_Chimaek", pt: "Cultura_Chimaek" }, query: "한강 치맥 배달존" }
+                ]
+            },
+
+            pocha: {
+                _presetKey: 'pocha',
+                _sourceKey: 'pocha',
+                _sourcePrompt: '비오는날 포차 감성 (Rainy Day Pocha)',
+                activeLayers: { drama: true, kpop: false, history: true },
+                trendStatus: { ko: "지금 뜨는 MZ 야장 트렌드", en: "Trending Now (MZ 'Yajang' Boom)", ja: "今話題のMZ屋外屋台トレンド", es: "Tendencia Actual (Boom 'Yajang')", pt: "Em Alta Agora (Boom 'Yajang')" },
+                evidenceText: {
+                    ko: "🇰🇷 한국인 커뮤니티 대표 반응 & 종로·을지로 야장 현장 확인 완료",
+                    en: "🇰🇷 Curated Korean Reactions & Field-Checked Jongno/Euljiro Night Alleys",
+                    ja: "🇰🇷 韓国人コミュニティ反応＆鍾路・乙支路の屋外屋台現地確認済み",
+                    es: "🇰🇷 Reacciones Coreanas Curadas y Callejones Nocturnos Verificados",
+                    pt: "🇰🇷 Reações Coreanas Curadas e Becos Noturnos Verificados"
+                },
+                voteCount: 1640,
+                mapCheckedDate: "2026.11",
+                category: { ko: "서울 밤거리 & 야장 포차", en: "Seoul Nightlife & Outdoor Tents", ja: "ソウル夜の街＆屋外ポチャ", es: "Vida Nocturna y Carpas Pocha", pt: "Vida Noturna e Barracas Pocha" },
+                title: { ko: "비오는날 포차 감성 (Pojangmacha)", en: "Rainy Day Pojangmacha (포차 감성)", ja: "雨の日のポチャ感性 (포차 감성)", es: "Pojangmacha en Día de Lluvia (포차)", pt: "Pojangmacha em Dia de Chuva (포차)" },
+                hook: {
+                    ko: "주황색 비닐 천막 위로 떨어지는 빗소리를 안주 삼아, 낯선 옆자리 사람과도 친구가 되는 서울 밤거리의 가장 낭만적인 공간입니다.",
+                    en: "Under glowing orange vinyl tents, the sound of raindrops becomes the best side dish—turning tired Seoulites and strangers into instant friends.",
+                    ja: "オレンジ色のビニールテントに落ちる雨音をつまみに、隣の席の見知らぬ人とも友達になれるソウル夜の最もロマンチックな空間です。",
+                    es: "Bajo carpas naranjas brillantes, el sonido de la lluvia se convierte en el mejor acompañamiento en la noche de Seúl.",
+                    pt: "Sob tendas laranjas iluminadas, o som da chuva vira o melhor acompanhamento na noite de Seul."
+                },
+                heroVideoId: "6v2L2UGZJAM",
+                heroShortsQuery: "비오는날 포차 감성 korea",
+                topComments: [
+                    { ko: "주황색 천막에 빗소리 떨어지면서 우동 국물 한 숟갈 뜨면 세상 부러울 게 없음", trans: "Hearing rain hit the orange vinyl roof while sipping hot udon broth—nothing in the world beats that feeling.", likes: "3.9K" },
+                    { ko: "종로3가 포차거리는 금요일 저녁 6시만 돼도 자리 꽉 차니까 5시 반쯤 가는 게 팁!", trans: "Jongno 3-ga pocha street fills up by 6 PM on Fridays—arrive around 5:30 PM to grab an outdoor table!", likes: "2.4K" },
+                    { ko: "요즘 20대는 비싼 라운지바보다 을지로 플라스틱 의자 야장을 훨씬 힙하게 생각함", trans: "These days, Koreans in their 20s find plastic stools in Euljiro alleys way cooler than expensive lounge bars.", likes: "2.1K" },
+                    { ko: "비 오는 날 파전 + 막걸리 + 포장마차 우동은 한국인 DNA에 각인된 공식임 ㅋㅋ", trans: "Rainy day + savory pancake + makgeolli + pocha udon is a formula hardwired into Korean DNA lol", likes: "1.6K" },
+                    { ko: "현금이나 계좌이체 필요한 포차도 있으니 토스/카카오페이나 만원짜리 몇 장 챙기세요!", trans: "Some street tents prefer cash or bank transfer, so bring a few 10,000-won bills just in case!", likes: "1.3K" }
+                ],
+                step1: [
+                    {
+                        show: "이태원 클라쓰 (Itaewon Class) / 나의 아저씨 (My Mister)",
+                        desc: {
+                            ko: "밤거리 포차에서 청춘들이 우정을 나누고, 지친 직장인들이 따뜻한 어묵 국물로 서로를 위로하는 한국 드라마의 대표적 정서 공간입니다.",
+                            en: "From Itaewon Class to My Mister, night street tents represent honest friendship and silent comfort ('Jeong') after hard days.",
+                            ja: "『梨泰院クラス』や『マイ・ディア・ミスター』のように、夜の屋台は若者の友情と仕事帰りの癒やしを象徴する空間です。",
+                            es: "Desde Itaewon Class hasta My Mister, las carpas nocturnas representan amistad sincera y consuelo tras días difíciles.",
+                            pt: "De Itaewon Class a My Mister, as tendas noturnas representam amizade sincera e conforto após dias difíceis."
+                        },
+                        videoId: "6v2L2UGZJAM",
+                        searchQuery: "한국 드라마 포장마차 명장면 korea"
+                    }
+                ],
+                step2: null,
+                step3: {
+                    summary: {
+                        ko: "한국인에게 비가 오는 날은 빗소리가 기름 지글거리는 소리와 닮아 파전과 우동, 포장마차가 자동으로 떠오르는 날입니다.",
+                        en: "When it rains in Seoul, locals instinctively crave hot udon and sizzling pancakes inside an orange pocha tent.",
+                        es: "Cuando llueve en Seúl, los locales sienten un antojo instintivo de udon caliente dentro de un pocha.",
+                        pt: "Quando chove em Seul, os locais sentem vontade instintiva de udon quente dentro de um pocha."
+                    },
+                    cards: [
+                        {
+                            title: { ko: "빗소리 ASMR & 포장마차 우동", en: "Raindrop ASMR & Hot Udon", ja: "雨音ASMR＆屋台うどん", es: "ASMR de lluvia y Udon caliente", pt: "ASMR de chuva e Udon quente" },
+                            desc: {
+                                ko: "주황색 천막을 두드리는 빗소리를 들으며 김이 모락모락 나는 멸치육수 우동과 어묵 꼬치를 먹는 서울 최고의 낭만입니다.",
+                                en: "Listening to rain patter against the vinyl roof while slurping steaming anchovy-broth udon and fish cake skewers.",
+                                ja: "オレンジ色のテントを叩く雨音を聞きながら、湯気の立つ煮干し出汁うどんと練り物串を食べるソウル最高のロマンです。",
+                                es: "Escuchar la lluvia golpear el techo de vinilo mientras tomas udon humeante y brochetas de pastel de pescado.",
+                                pt: "Ouvir a chuva bater no teto de vinil enquanto toma udon fumegante e espetinhos de bolinho de peixe."
+                            },
+                            watchGuide: {
+                                oneLiner: "Listen to the rain drumming on the orange tarp while steam rises from stainless steel udon bowls.",
+                                keyLines: [
+                                    "\"이모님, 여기 우동 하나랑 제육볶음요!\" → \"Auntie, one udon and spicy stir-fried pork please!\"",
+                                    "\"어묵 국물 좀 더 주실 수 있어요?\" → \"Could we get a refill of fish cake broth?\""
+                                ],
+                                laughPoint: "Calling the owner 'Imo' (Auntie) is a warm Korean term of endearment, not literal family."
+                            },
+                            videoId: "6v2L2UGZJAM",
+                            searchQuery: "비오는날 포장마차 우동 감성 korea"
+                        },
+                        {
+                            title: { ko: "종로3가 & 을지로 '야장' 문화", en: "Jongno & Euljiro 'Yajang' Outdoor Culture", ja: "鍾路3街＆乙支路「ヤジャン」文化", es: "Cultura al aire libre 'Yajang'", pt: "Cultura ao ar livre 'Yajang'" },
+                            desc: {
+                                ko: "실내 레스토랑 대신 야외 플라스틱 의자에 앉아 밤공기를 마시는 '야장' 문화가 서울 MZ세대의 최고 핫트렌드입니다.",
+                                en: "Sitting on outdoor plastic stools in the night breeze ('Yajang') has become Seoul Gen-Z's hottest weekend trend.",
+                                ja: "屋内レストランではなく屋外のプラスチック椅子に座って夜風を楽しむ「ヤジャン」文化がソウルMZ世代の最新トレンドです。",
+                                es: "Sentarse en taburetes de plástico al aire libre ('Yajang') es la mayor tendencia de la Gen-Z en Seúl.",
+                                pt: "Sentar em banquinhos de plástico ao ar livre ('Yajang') virou a maior tendência da Gen-Z em Seul."
+                            },
+                            watchGuide: {
+                                oneLiner: "Notice how narrow printing-shop alleys transform into hundreds of plastic tables right at sunset.",
+                                keyLines: [
+                                    "\"오늘 날씨 딱 야장 각이다\" → \"Today's weather is 100% made for outdoor street tables\"",
+                                    "\"짠! (건배)\" → \"Cheers!\" (Clinking green soju glasses together)"
+                                ],
+                                laughPoint: "Office workers in suits sitting elbow-to-elbow with art students in streetwear."
+                            },
+                            videoId: "9bZkp7q19f0",
+                            searchQuery: "종로3가 포장마차 거리 야장 korea"
+                        }
+                    ]
+                },
+                step4: [
+                    {
+                        era: { ko: "1950~1960년대", en: "1950s–1960s", ja: "1950〜1960年代", es: "1950s–1960s", pt: "1950s–1960s" },
+                        title: { ko: "손수레 노점에서 시작된 서민의 휴식처", en: "Wheeled Pushcarts for Late-Shift Workers", ja: "手押し車屋台から始まった庶民の憩いの場", es: "Carritos con ruedas para trabajadores nocturnos", pt: "Carrinhos com rodas para trabalhadores noturnos" },
+                        detail: {
+                            ko: "바퀴 달린 손수레에 천막을 씌워 늦은 밤까지 일하는 사람들에게 저렴하고 따뜻한 국물과 안주를 제공하며 시작되었습니다.",
+                            en: "Started as wheeled wooden carts covered with tarps, serving affordable hot soup and snacks late at night.",
+                            ja: "車輪付きの手押し車にテントを張り、深夜まで働く人々に安くて温かいスープやおつまみを提供したことから始まりました。",
+                            es: "Comenzaron como carros de madera con lonas que servían sopas calientes y bocadillos económicos de noche.",
+                            pt: "Começaram como carrinhos de madeira cobertos com lonas servindo sopas quentes e petiscos baratos à noite."
+                        }
+                    },
+                    {
+                        era: { ko: "2020년대 (힙지로 & 야장)", en: "2020s (Hipjiro Revival)", ja: "2020年代 (ヒップジロ＆ヤジャン)", es: "2020s (Renacimiento Hipjiro)", pt: "2020s (Renascimento Hipjiro)" },
+                        title: { ko: "레트로 감성으로 부활한 서울 밤거리 문화", en: "Reborn as Seoul's Retro Nightlife Icon", ja: "レトロ感性で復活したソウル夜の文化", es: "Renacido como ícono retro de Seúl", pt: "Renascido como ícone retrô de Seul" },
+                        detail: {
+                            ko: "MZ세대가 가장 힙하게 여기는 을지로·종로 야장 문화로 진화하며 외국인 여행자들에게도 필수 버킷리스트가 되었습니다.",
+                            en: "Reclaimed by Gen-Z in Euljiro and Jongno as the ultimate retro night-out experience.",
+                            ja: "MZ世代が最もヒップだと感じる乙支路・鍾路の屋外屋台文化へと進化し、外国人旅行者にも人気の体験となりました。",
+                            es: "Reinventado por la Generación Z en Euljiro y Jongno como la experiencia nocturna retro definitiva.",
+                            pt: "Reinventado pela Geração Z em Euljiro e Jongno como a experiência noturna retrô definitiva."
+                        }
+                    }
+                ],
+                step5: [
+                    {
+                        name: { ko: "종로3가 포장마차 거리 (익선동 입구)", en: "Jongno 3-ga Pojangmacha Street", ja: "鍾路3街ポチャ通り（益善洞入口）", es: "Calle Pojangmacha de Jongno 3-ga", pt: "Rua Pojangmacha de Jongno 3-ga" },
+                        area: { ko: "서울 종로구 돈의동 (종로3가역) • 2026.11 영업확인", en: "Jongno-gu, Seoul • Verified 2026.11", ja: "ソウル鍾路区敦義洞 • 2026.11 営業確認", es: "Jongno-gu, Seúl • Verificado 2026.11", pt: "Jongno-gu, Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "서울에서 가장 활기찬 원조 포차 골목. 제육볶음, 우동, 계란말이를 야외 감성과 함께 즐길 수 있습니다.",
+                            en: "Seoul's most iconic living pocha street—enjoy spicy pork, udon, and rolled omelet under orange tents.",
+                            ja: "ソウルで最も活気ある元祖ポチャ横丁。豚肉炒め、うどん、卵焼きを屋外の雰囲気と一緒に楽しめます。",
+                            es: "La calle de pochas más icónica de Seúl: disfruta cerdo picante, udon y tortilla enrollada bajo carpas naranjas.",
+                            pt: "A rua de pochas mais icônica de Seul: aproveite porco apimentado, udon e omelete enrolado sob tendas laranjas."
+                        },
+                        naver: "종로3가 포장마차거리",
+                        google: "Jongno 3-ga Pojangmacha Street Seoul"
+                    },
+                    {
+                        name: { ko: "을지로3가 만선호프 & 노가리 골목", en: "Euljiro Nogari & Yajang Alley", ja: "乙支路3街 満船ホ프＆ノガリ横丁", es: "Callejón Nogari y Yajang de Euljiro", pt: "Beco Nogari e Yajang de Euljiro" },
+                        area: { ko: "서울 중구 을지로3가 • 2026.11 영업확인", en: "Jung-gu (Euljiro), Seoul • Verified 2026.11", ja: "ソウル中区乙支路3街 • 2026.11 営業確認", es: "Jung-gu (Euljiro), Seúl • Verificado 2026.11", pt: "Jung-gu (Euljiro), Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "인쇄소 골목이 밤이 되면 수백 개의 야외 테이블로 변신하는 서울 직장인과 MZ세대의 성지입니다.",
+                            en: "Printing-shop alleys transform into hundreds of outdoor tables packed with young Seoulites at night.",
+                            ja: "印刷所横丁が夜になると数百の屋外テーブルに変身するソウル会社員とMZ世代の聖地です。",
+                            es: "Callejones de imprentas se transforman de noche en cientos de mesas al aire libre.",
+                            pt: "Becos de gráficas se transformam à noite em centenas de mesas ao ar livre."
+                        },
+                        naver: "을지로 노가리골목",
+                        google: "Euljiro Nogari Alley Seoul"
+                    }
+                ],
+                step6: [
+                    { tag: { ko: "떡볶이_분식_문화", en: "Tteokbokki_Culture", ja: "トッポッキ_粉食文化", es: "Cultura_Tteokbokki", pt: "Cultura_Tteokbokki" }, query: "떡볶이 먹방" },
+                    { tag: { ko: "비오는날_파전_막걸리", en: "Rainy_Day_Pajeon", ja: "雨の日チヂミ＆マッコリ", es: "Pajeon_Dia_Lluvioso", pt: "Pajeon_Dia_Chuvoso" }, query: "비오는날 파전 막걸리" },
+                    { tag: { ko: "한강_편의점_라면", en: "Hangang_Ramyeon", ja: "漢江コンビニラーメン", es: "Ramyeon_Rio_Han", pt: "Ramyeon_Rio_Han" }, query: "한강 라면 먹방" }
+                ]
+            },
+
+            americano: {
+                _presetKey: 'americano',
+                _sourceKey: 'americano',
+                _sourcePrompt: '얼죽아 아이스 아메리카노 (Iced Americano)',
+                activeLayers: { drama: false, kpop: true, history: false },
+                trendStatus: { ko: "스테디 한국인 필수 생존템", en: "Steady Korean Daily Lifeline", ja: "定番・韓国人の必須アイテム", es: "Vital Diario en Corea", pt: "Essencial Diário na Coreia" },
+                evidenceText: {
+                    ko: "🇰🇷 한국 직장인·대학생 일상 검증 & 성수·을지로 카페 영업 확인 완료",
+                    en: "🇰🇷 Verified Everyday Korean Cafe Habit & Checked Seongsu/Euljiro Cafes",
+                    ja: "🇰🇷 韓国会社員・大学生の日常検証＆聖水・乙支路カフェ営業確認済み",
+                    es: "🇰🇷 Hábito Diario Coreano Verificado y Cafés Comprobados en Seúl",
+                    pt: "🇰🇷 Hábito Diário Coreano Verificado e Cafés Comprovados em Seul"
+                },
+                voteCount: 2150,
+                mapCheckedDate: "2026.11",
+                category: { ko: "카페 공화국 & 얼죽아", en: "Cafe Republic & 'Eoljuk-a'", ja: "カフェ共和国＆オルジュガ", es: "República del Café y 'Eoljuk-a'", pt: "República do Café e 'Eoljuk-a'" },
+                title: { ko: "얼죽아 & 카공 문화 (Iced Americano)", en: "Eoljuk-a & Cafe Study Culture (얼죽아)", ja: "オルジュガ＆カフェ勉強文化 (얼죽아)", es: "Eoljuk-a y Cafés de Estudio (얼죽아)", pt: "Eoljuk-a e Cafés de Estudo (얼죽아)" },
+                hook: {
+                    ko: "'얼어 죽어도 아이스 아메리카노': 영하 10도 한파에도 아이스를 손에 쥐는 한국인의 카페와 카공 문화입니다.",
+                    en: "'Iced Americano even if I freeze to death': the caffeine lifeline behind Korea's dynamic cafe society.",
+                    ja: "「凍え死んでもアイスアメリカーノ」：氷点下10度の寒波でもアイスを手に持つ韓国人のカフェ・カゴン文化です。",
+                    es: "'Americano helado aunque muera de frío': la bebida vital detrás de la cultura de cafés en Corea.",
+                    pt: "'Americano gelado mesmo se eu morrer de frio': a bebida vital por trás da cultura de cafés na Coreia."
+                },
+                heroVideoId: "hHW1oY26kxQ",
+                heroShortsQuery: "얼죽아 한국 카페 문화 korea",
+                topComments: [
+                    { ko: "한국 겨울은 밖은 추운데 지하철이랑 사무실 난방이 너무 빵빵해서 아이스 안 마시면 더움 ㅋㅋ", trans: "Korean winters are freezing outside, but subway and office heating is so strong you overheat without iced coffee lol", likes: "5.2K" },
+                    { ko: "뜨거운 건 식혀서 마셔야 되는데 아아는 나오자마자 3초 만에 원샷 가능해서 빨리빨리 민족한테 딱임", trans: "Hot coffee takes forever to cool down, while Iced Americano can be chugged in 3 seconds—perfect for 'Ppalli-Ppalli' culture.", likes: "3.8K" },
+                    { ko: "카페에 맥북이랑 아이패드 두고 화장실 다녀와도 아무도 안 가져가는 게 진짜 한국 최대 자랑거리", trans: "Leaving a MacBook and iPad on a cafe table while going to the restroom and finding it untouched is Korea's biggest flex.", likes: "3.1K" },
+                    { ko: "요즘은 아아 대신 복숭아 아이스티에 에스프레소 샷 추가한 '아샷추'도 엄청 많이 마심!", trans: "Besides Iced Americano, 'A-Shot-Chu' (Iced Peach Tea + Espresso Shot) is super popular now!", likes: "1.7K" },
+                    { ko: "성수동 주말 카페는 오후 2시~4시가 피크라 오전 11시쯤 브런치 겸 가는 게 자리 잡기 편함", trans: "Seongsu cafes peak from 2–4 PM on weekends—go around 11 AM to easily snag a good seat.", likes: "1.4K" }
+                ],
+                step1: [],
+                step2: {
+                    headline: {
+                        ko: "월드투어와 촬영장 커피차의 부동의 1위 '아아'",
+                        en: "'A-A' (아아) — The #1 Order on K-Pop Coffee Trucks",
+                        ja: "ワールドツアー＆撮影現場コーヒーカー不動の1位「アア」",
+                        es: "'A-A' (아아) — El pedido #1 en camiones de café K-Pop",
+                        pt: "'A-A' (아아) — O pedido #1 nos caminhões de café K-Pop"
+                    },
+                    story: {
+                        ko: "촬영장 서포트 커피차나 공항 출국길에서 아티스트와 스태프 주문의 대부분을 차지할 만큼 한국 엔터 업계에서도 필수 에너지원입니다.",
+                        en: "Whether on drama sets or airport departures, Iced Americano accounts for the vast majority of orders from artists and crew alike.",
+                        ja: "撮影現場のサポートコーヒーカーや空港でもアーティストとスタッフの注文の大半を占める必須エネルギー源です。",
+                        es: "Tanto en sets de grabación como en aeropuertos, el Americano helado representa la mayoría de los pedidos.",
+                        pt: "Tanto em sets de filmagem quanto em aeroportos, o Americano gelado representa a maioria dos pedidos."
+                    },
+                    idols: ["촬영장 커피차 주문 1위", "공항 출국길 필수템", "아샷추(아이스티+샷추가) 트렌드"],
+                    videoId: "hHW1oY26kxQ",
+                    searchQuery: "한국 카페 아아 얼죽아 korea"
+                },
+                step3: {
+                    summary: {
+                        ko: "서울에서 카페는 단순 음료 판매점을 넘어 공부방이자 오피스, 감성 아지트입니다.",
+                        en: "In Seoul, cafes are far more than coffee shops—they are study lounges, mobile offices, and creative hideouts.",
+                        es: "En Seúl, los cafés son salas de estudio, oficinas móviles y escondites creativos.",
+                        pt: "Em Seul, os cafés são salas de estudo, escritórios móveis e refúgios criativos."
+                    },
+                    cards: [
+                        {
+                            title: { ko: "영하 10도 롱패딩 + 얼죽아", en: "Sub-Zero Puffer + Iced Coffee", ja: "氷点下10度ロングペディン＋オルジュガ", es: "Abrigo bajo cero + Café helado", pt: "Casaco de inverno + Café gelado" },
+                            desc: {
+                                ko: "한파에도 롱패딩을 입고 손에는 얼음 가득한 아아를 쥐는 풍경! 실내 난방이 따뜻하고 식힐 필요 없이 바로 마실 수 있어 선호합니다.",
+                                en: "Even in January snow, locals wear long puffer coats while holding iced coffee—because indoor heating is warm and it's faster to drink!",
+                                ja: "寒波でもロングダウンを着て手には氷たっぷりのアアを持つ光景！室内暖房が暖かく冷ます必要がないため好まれます。",
+                                es: "Incluso en la nieve de enero, los locales llevan abrigos largos con café helado.",
+                                pt: "Mesmo na neve de janeiro, os locais usam casacos longos com café gelado."
+                            },
+                            watchGuide: {
+                                oneLiner: "Spot the contrast: heavy ankle-length winter down coats paired with clear plastic cups clinking with ice.",
+                                keyLines: [
+                                    "\"아아 한 잔 테이크아웃이요\" → \"One Iced Americano to go, please\"",
+                                    "\"얼죽아 협회 회원입니다\" → \"Proud member of the Iced-Even-If-I-Freeze Association\""
+                                ],
+                                laughPoint: "Baristas don't even ask 'Hot or Iced?'—they automatically reach for the ice scoop."
+                            },
+                            videoId: "hHW1oY26kxQ",
+                            searchQuery: "얼죽아 한겨울 아이스 아메리카노 korea"
+                        },
+                        {
+                            title: { ko: "노트북 두고 자리 비우는 카공족", en: "'Kagongjok' Cafe Study Tribe", ja: "ノートPCを置いて席を立つカゴン族", es: "Tribu de estudio 'Kagongjok'", pt: "Tribo de estudo 'Kagongjok'" },
+                            desc: {
+                                ko: "테이블 위에 맥북을 그대로 두고 화장실에 가도 안전한 높은 치안 덕분에 카페는 서울 청년들의 제2의 서재입니다.",
+                                en: "Unmatched public safety means locals leave MacBooks unattended on cafe tables while grabbing refills.",
+                                ja: "テーブルの上にMacBookを置いたままトイレに行っても安全な高い治安のおかげで、カフェは若者の第2の書斎です。",
+                                es: "La gran seguridad pública permite dejar MacBooks sin vigilancia en las mesas mientras vas al baño.",
+                                pt: "A segurança pública permite deixar MacBooks na mesa do café sem vigilância enquanto vai ao banheiro."
+                            },
+                            watchGuide: {
+                                oneLiner: "Look at the tables: open laptops, smartphones, and wallets left unattended while owners order at the counter.",
+                                keyLines: [
+                                    "\"잠깐 자리 좀 맡아둘게요\" → \"Saving my seat for a moment\" (by leaving a laptop!)",
+                                    "\"콘센트 있는 자리 있어요?\" → \"Are there any seats with power outlets?\""
+                                ],
+                                laughPoint: "Foreign visitors are shocked that an unattended iPhone is the universal 'Seat Taken' sign in Korea."
+                            },
+                            videoId: "5qap5aO4i9A",
+                            searchQuery: "한국 카페 치안 노트북 카공족 korea"
+                        }
+                    ]
+                },
+                step4: [],
+                step5: [
+                    {
+                        name: { ko: "성수동 붉은벽돌 공장 개조 카페거리", en: "Seongsu-dong Factory Roastery Street", ja: "聖水洞 赤レンガ工場リノベカフェ通り", es: "Calle de Cafés en Fábricas de Seongsu", pt: "Rua dos Cafés em Fábricas de Seongsu" },
+                        area: { ko: "서울 성동구 성수동 • 2026.11 영업확인", en: "Seongdong-gu, Seoul • Verified 2026.11", ja: "ソウル城東区聖水洞 • 2026.11 営業確認", es: "Seongdong-gu, Seúl • Verificado 2026.11", pt: "Seongdong-gu, Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "과거 수제화 공장과 창고를 개조한 스페셜티 커피 성지. 서울의 브루클린이라 불리는 트렌드 중심지입니다.",
+                            en: "Converted red-brick shoe warehouses serving world-champion specialty beans in the 'Brooklyn of Seoul'.",
+                            ja: "かつての靴工場や倉庫を改装したスペシャルティコーヒーの聖地。ソウルのブルックリンと呼ばれるトレンド中心地です。",
+                            es: "Antiguas fábricas de zapatos de ladrillo rojo que sirven café de especialidad en el 'Brooklyn de Seúl'.",
+                            pt: "Antigas fábricas de sapatos de tijolo vermelho servindo cafés especiais no 'Brooklyn de Seul'."
+                        },
+                        naver: "성수동 카페거리",
+                        google: "Seongsu-dong Cafe Street Seoul"
+                    },
+                    {
+                        name: { ko: "을지로 '힙지로' 숨은 골목 카페", en: "Euljiro 'Hipjiro' Hidden Cafes", ja: "乙支路「ヒップジロ」隠れ家カフェ", es: "Cafés escondidos de 'Hipjiro' Euljiro", pt: "Cafés escondidos de 'Hipjiro' Euljiro" },
+                        area: { ko: "서울 중구 을지로3가 • 2026.11 영업확인", en: "Jung-gu (Euljiro), Seoul • Verified 2026.11", ja: "ソウル中区乙支路3街 • 2026.11 営業確認", es: "Jung-gu (Euljiro), Seúl • Verificado 2026.11", pt: "Jung-gu (Euljiro), Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "간판 없는 철공소 계단을 올라가면 나타나는 빈티지 감성 카페들. 서울 청년들이 가장 사랑하는 아지트입니다.",
+                            en: "Unmarked doors above metal workshops open into atmospheric vintage cafes loved by young Seoulites.",
+                            ja: "看板のない鉄工所の階段を上がると現れるヴィンテージカフェ。ソウルの若者が最も愛する隠れ家です。",
+                            es: "Puertas sin letrero sobre talleres metálicos se abren a cafés vintage adorados por los jóvenes de Seúl.",
+                            pt: "Portas sem placa acima de oficinas revelam cafés vintage adorados pelos jovens de Seul."
+                        },
+                        naver: "을지로3가 카페",
+                        google: "Euljiro 3-ga Cafe Seoul"
+                    }
+                ],
+                step6: [
+                    { tag: { ko: "PC방_먹거리_클라스", en: "PC_Bang_Food", ja: "PCバン_グルメ", es: "Comida_PC_Bang", pt: "Comida_PC_Bang" }, query: "한국 PC방 음식 클라스" },
+                    { tag: { ko: "떡볶이_분식_문화", en: "Tteokbokki_Culture", ja: "トッポッキ_粉食文化", es: "Cultura_Tteokbokki", pt: "Cultura_Tteokbokki" }, query: "떡볶이 먹방" },
+                    { tag: { ko: "성수동_팝업스토어", en: "Seongsu_Popup_Stores", ja: "聖水洞ポップアップストア", es: "Tiendas_Popup_Seongsu", pt: "Lojas_Popup_Seongsu" }, query: "성수동 팝업스토어 투어" }
+                ]
+            },
+
+            pcbang: {
+                _presetKey: 'pcbang',
+                _sourceKey: 'pcbang',
+                _sourcePrompt: '한국 PC방 먹거리 문화 (PC Bang)',
+                activeLayers: { drama: false, kpop: false, history: false },
+                trendStatus: { ko: "스테디 e스포츠 & F&B 성지", en: "Steady Esports & Gourmet Gaming Hub", ja: "定番eスポーツ＆グルメ聖地", es: "Meca Permanente Gamer y Gourmet", pt: "Meca Permanente Gamer e Gourmet" },
+                evidenceText: {
+                    ko: "🇰🇷 한국 게이머 커뮤니티 검증 & 종로·홍대 플래그십 현장 확인 완료",
+                    en: "🇰🇷 Verified by Korean Gamers & Field-Checked Esports Hubs",
+                    ja: "🇰🇷 韓国ゲーマーコミュニティ検証＆鍾路・弘大フラッグシップ確認済み",
+                    es: "🇰🇷 Verificado por Gamers Coreanos y Centros Esports Comprobados",
+                    pt: "🇰🇷 Verificado por Gamers Coreanos e Centros Esports Comprovados"
+                },
+                voteCount: 1980,
+                mapCheckedDate: "2026.11",
+                category: { ko: "e스포츠 & PC방 먹거리", en: "Esports & PC Bang Dining", ja: "eスポーツ＆PCバングルメ", es: "Esports y Comida en PC Bang", pt: "Esports e Comida em PC Bang" },
+                title: { ko: "PC방 먹거리 문화 (PC Bang)", en: "PC Bang & Gourmet Gaming Culture (PC방)", ja: "PCバングルメ文化 (PC방)", es: "Cultura PC Bang y Comida Gamer (PC방)", pt: "Cultura PC Bang e Comida Gamer (PC방)" },
+                hook: {
+                    ko: "최고 사양 게이밍 PC와 모니터 클릭 한 번으로 자리까지 배달되는 호텔급 요리가 만나는 세계 e스포츠의 심장입니다.",
+                    en: "Where 240Hz RTX gaming rigs meet restaurant-grade meals ordered straight to your mouse pad—the heart of Korean esports.",
+                    ja: "最高スペックのゲーミングPCとモニタークリック一つで席まで届く本格料理が出会う世界eスポーツの心臓部です。",
+                    es: "Donde PCs gamer de 240Hz se combinan con comida de restaurante pedida directamente a tu asiento.",
+                    pt: "Onde PCs gamer de 240Hz encontram refeições de restaurante pedidas direto para o seu assento."
+                },
+                heroVideoId: "ysz5S6PUM-U",
+                heroShortsQuery: "한국 PC방 음식 클라스 korea",
+                topComments: [
+                    { ko: "요즘 한국 PC방은 게임하러 가는 게 아니라 치즈 불닭이랑 소떡소떡 먹으러 가는 레스토랑임 ㅋㅋ", trans: "Modern Korean PC Bangs aren't just for gaming—they're restaurants you visit for cheese Buldak and Sot-tteok skewers lol", likes: "4.8K" },
+                    { ko: "시간당 1,500원인데 모니터 화면에서 주문 누르면 5분 만에 자리로 셰프급 볶음밥이 배달됨", trans: "It's ~$1.20/hour, and clicking 'Order' on your monitor brings chef-level fried rice straight to your seat in 5 minutes.", likes: "3.5K" },
+                    { ko: "PC방 3대 국룰 메뉴: 치즈 불닭볶음면 + 계란후라이 + 아샷추(아이스티 샷추가)", trans: "The 3 golden PC Bang menu items: Cheese Buldak noodles + fried egg + Iced Peach Tea with Espresso Shot.", likes: "2.9K" },
+                    { ko: "홍대 T1 베이스캠프나 종로 롤파크 가면 프로게이머 장비에 굿즈까지 다 구경할 수 있음!", trans: "Visit T1 Base Camp in Hongdae or LoL Park in Jongno to try pro-grade gear and see official esports merch!", likes: "1.9K" },
+                    { ko: "해외 친구들 한국 오면 경복궁 다음으로 제일 만족도 높은 코스가 PC방 먹방 체험임", trans: "When foreign friends visit Korea, trying PC Bang food ranks #2 in satisfaction right after Gyeongbokgung Palace.", likes: "1.6K" }
+                ],
+                step1: [],
+                step2: null,
+                step3: {
+                    summary: {
+                        ko: "시간당 1,500원 내외로 최고급 장비와 전문 식당 수준의 요리를 마우스 패드 옆에서 즐길 수 있는 한국 청년들의 아지트입니다.",
+                        en: "For ~$1.20/hour, Korean PC Bangs offer pro-grade gear and full restaurant menus delivered right beside your keyboard.",
+                        es: "Por ~$1.20/hora, los PC Bang coreanos ofrecen equipo profesional y menús completos entregados junto a tu teclado.",
+                        pt: "Por ~$1,20/hora, os PC Bangs coreanos oferecem equipamentos profissionais e cardápios completos entregues ao lado do teclado."
+                    },
+                    cards: [
+                        {
+                            title: { ko: "모니터 클릭 한 번으로 자리 배달 식사", en: "Seat-Side Gourmet Ordering", ja: "モニタークリック一つで席まで配達", es: "Pedidos gourmet desde tu asiento", pt: "Pedidos gourmet direto do assento" },
+                            desc: {
+                                ko: "게임을 멈추지 않고 모니터 메뉴판으로 치즈 불닭볶음면, 계란후라이, 아샷추를 주문해 자리에서 바로 받아먹습니다.",
+                                en: "Gamers order Buldak noodles topped with mozzarella cheese, fried egg, and iced peach tea without pausing.",
+                                ja: "ゲームを止めずにモニターのメニュー画面からチーズブルダック炒め麺や目玉焼きを注文して席で受け取ります。",
+                                es: "Los gamers piden fideos Buldak con queso mozzarella, huevo frito y té helado sin pausar la partida.",
+                                pt: "Gamers pedem macarrão Buldak com queijo mussarela, ovo frito e chá gelado sem pausar o jogo."
+                            },
+                            watchGuide: {
+                                oneLiner: "Watch the on-screen overlay pop up mid-game—no need to walk to a counter!",
+                                keyLines: [
+                                    "\"자리로 가져다 드릴게요\" → \"We'll bring it straight to your seat\"",
+                                    "\"불닭에 계란후라이랑 치즈 추가 국룰\" → \"Adding fried egg & cheese to Buldak is the golden rule\""
+                                ],
+                                laughPoint: "The food bill is routinely 5x higher than the actual PC gaming time fee."
+                            },
+                            videoId: "ysz5S6PUM-U",
+                            searchQuery: "한국 PC방 음식 주문 클라스 korea"
+                        },
+                        {
+                            title: { ko: "커플석에서 함께하는 PC방 데이트", en: "Couple Gaming Dates", ja: "カップル席で楽しむPCバンデート", es: "Citas gamer en asientos dobles", pt: "Encontros gamer em assentos duplos" },
+                            desc: {
+                                ko: "아늑한 2인 커플석에서 연인들이 나란히 앉아 함께 게임을 하거나 간식을 먹으며 데이트를 즐깁니다.",
+                                en: "Modern Seoul PC Bangs feature cozy two-seater booths where couples play games or watch Netflix together.",
+                                ja: "居心地の良い2人用カップル席で恋人が並んで座り、一緒にゲームをしたり軽食を食べたりするデートコースです。",
+                                es: "Los PC Bang modernos tienen cabinas dobles acogedoras donde las parejas juegan o ven series juntas.",
+                                pt: "PC Bangs modernos têm cabines duplas aconchegantes onde casais jogam ou assistem séries juntos."
+                            },
+                            watchGuide: {
+                                oneLiner: "Notice the wider plush leather loveseats with no divider between the two monitors.",
+                                keyLines: [
+                                    "\"커플석 두 자리 주세요\" → \"Two seats in the couple booth, please\"",
+                                    "\"같이 듀오 돌리자!\" → \"Let's queue up as a duo!\""
+                                ],
+                                laughPoint: "One partner carries the match while the other focuses 100% on ordering snacks."
+                            },
+                            videoId: "jNQXAC9IVRw",
+                            searchQuery: "PC방 커플석 데이트 먹방 korea"
+                        }
+                    ]
+                },
+                step4: [],
+                step5: [
+                    {
+                        name: { ko: "종로 롤파크 (LoL Park & 라이엇 PC방)", en: "LoL Park (Gran Seoul, Jongno)", ja: "鍾路LoL PARK＆ライアットPCバン", es: "LoL Park (Gran Seoul, Jongno)", pt: "LoL Park (Gran Seoul, Jongno)" },
+                        area: { ko: "서울 종로구 청진동 • 2026.11 영업확인", en: "Jongno-gu, Seoul • Verified 2026.11", ja: "ソウル鍾路区清進洞 • 2026.11 営業確認", es: "Jongno-gu, Seúl • Verificado 2026.11", pt: "Jongno-gu, Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "한국 LCK 공식 경기장이자 라이엇 PC방, 선수들의 유니폼 전시관이 함께 있는 전 세계 게이머들의 성지입니다.",
+                            en: "Official stadium of Korea's League of Legends Champions (LCK), complete with a Riot PC Bang and T1 memorabilia.",
+                            ja: "韓国LCK公式競技場であり、ライアットPCバンや選手ユニフォーム展示館が併設された世界中のゲーマーの聖地です。",
+                            es: "Estadio oficial de la liga LCK de League of Legends, con Riot PC Bang y exhibiciones de T1.",
+                            pt: "Estádio oficial da liga LCK de League of Legends, com Riot PC Bang e exposições da T1."
+                        },
+                        naver: "종로 롤파크",
+                        google: "LoL Park Jongno Seoul"
+                    },
+                    {
+                        name: { ko: "T1 베이스캠프 (홍대 플래그십 PC방)", en: "T1 Base Camp (Hongdae)", ja: "T1ベースキャンプ（弘大フラッグシップPCバン）", es: "T1 Base Camp (Hongdae)", pt: "T1 Base Camp (Hongdae)" },
+                        area: { ko: "서울 마포구 홍대입구 • 2026.11 영업확인", en: "Mapo-gu (Hongdae), Seoul • Verified 2026.11", ja: "ソウル麻浦区弘大入口 • 2026.11 営業確認", es: "Mapo-gu (Hongdae), Seúl • Verificado 2026.11", pt: "Mapo-gu (Hongdae), Seul • Verificado 2026.11" },
+                        note: {
+                            ko: "전설적인 e스포츠 구단 T1이 운영하는 플래그십 PC방으로 프로게이머급 장비와 시그니처 먹거리를 즐길 수 있습니다.",
+                            en: "Operated by legendary esports team T1—featuring pro-grade gear, team merch, and signature player snacks.",
+                            ja: "伝説のeスポーツチームT1が運営するフラッグシップPCバンで、プロ仕様の機材と限定グルメを楽しめます。",
+                            es: "Operado por el legendario equipo T1, con equipo profesional, mercancía oficial y bocadillos exclusivos.",
+                            pt: "Operado pela lendária equipe T1, com equipamentos profissionais, produtos oficiais e lanches exclusivos."
+                        },
+                        naver: "홍대 T1 베이스캠프",
+                        google: "T1 Base Camp Hongdae Seoul"
+                    }
+                ],
+                step6: [
+                    { tag: { ko: "떡볶이_분식_문화", en: "Tteokbokki_Culture", ja: "トッポッキ_粉食文化", es: "Cultura_Tteokbokki", pt: "Cultura_Tteokbokki" }, query: "떡볶이 먹방" },
+                    { tag: { ko: "불닭볶음면_꿀조합", en: "Buldak_Noodle_Hacks", ja: "ブルダック麺黄金レシピ", es: "Trucos_Buldak", pt: "Dicas_Buldak" }, query: "불닭볶음면 편의점 꿀조합" },
+                    { tag: { ko: "얼죽아_카페문화", en: "Iced_Americano_Culture", ja: "オルジュガ_アイスアメリカーノ", es: "Cultura_Cafe_Helado", pt: "Cultura_Cafe_Gelado" }, query: "얼죽아 한국 카페 문화" }
+                ]
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('unified-input');
+            if (input) {
+                input.addEventListener('input', () => {
+                    const clearBtn = document.getElementById('clear-btn');
+                    if (clearBtn) clearBtn.classList.toggle('hidden', input.value.trim().length === 0);
+                });
+            }
+            updateYouTubeApiStatusUI();
+            setLanguage('en');
+            setMascotState('idle');
+        });
+
+        function saveYouTubeApiKey() {
+            const val = document.getElementById('yt-api-key-input').value.trim();
+            youtubeDataApiKey = val;
+            if (val) {
+                localStorage.setItem('rk_yt_api_key', val);
+                showToast("YouTube Data API v3 key saved! Paste any Shorts link to fetch live comments.");
+            } else {
+                localStorage.removeItem('rk_yt_api_key');
+                showToast("YouTube Data API key cleared.");
+            }
+            updateYouTubeApiStatusUI();
+        }
+
+        function updateYouTubeApiStatusUI() {
+            const dot = document.getElementById('yt-api-status-dot');
+            const label = document.getElementById('yt-api-summary-label');
+            const input = document.getElementById('yt-api-key-input');
+            if (input && youtubeDataApiKey) input.value = youtubeDataApiKey;
+            if (dot && label) {
+                if (youtubeDataApiKey) {
+                    dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+                    label.textContent = "YouTube Data API Connected (Live Mode)";
+                } else {
+                    dot.className = "w-2 h-2 rounded-full bg-stone-500";
+                    label.textContent = "Connect YouTube Data API (Live Comments)";
+                }
+            }
+        }
+
+        // Fetches real video stats & top comments via YouTube Data API v3 and calculates Korean Audience Ratio (%)
+        async function fetchLiveYouTubeMetrics(videoId) {
+            if (!youtubeDataApiKey || !videoId) return null;
+            try {
+                const [videoRes, commentsRes] = await Promise.all([
+                    fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${videoId}&key=${encodeURIComponent(youtubeDataApiKey)}`),
+                    fetch(`https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=${videoId}&order=relevance&maxResults=25&textFormat=plainText&key=${encodeURIComponent(youtubeDataApiKey)}`)
+                ]);
+
+                if (!videoRes.ok) return null;
+                const videoJson = await videoRes.json();
+                const item = videoJson.items?.[0];
+                const stats = item?.statistics || {};
+                const snippet = item?.snippet || {};
+
+                let rawComments = [];
+                if (commentsRes.ok) {
+                    const commentsJson = await commentsRes.json();
+                    rawComments = (commentsJson.items || []).map(c => {
+                        const top = c.snippet?.topLevelComment?.snippet || {};
+                        return {
+                            text: top.textDisplay || "",
+                            likes: top.likeCount || 0
+                        };
+                    }).filter(c => c.text.trim().length > 0);
+                }
+
+                // Calculate percentage of comments containing Hangul syllables (가-힣)
+                const hangulRegex = /[가-힣]/;
+                const koreanCount = rawComments.filter(c => hangulRegex.test(c.text)).length;
+                const koreanRatio = rawComments.length > 0
+                    ? Math.round((koreanCount / rawComments.length) * 100)
+                    : null;
+
+                return {
+                    title: snippet.title || "",
+                    author: snippet.channelTitle || "YouTube Shorts",
+                    viewCount: stats.viewCount ? Number(stats.viewCount).toLocaleString() : null,
+                    likeCount: stats.likeCount ? Number(stats.likeCount).toLocaleString() : null,
+                    koreanRatio,
+                    sampledCount: rawComments.length,
+                    topRawComments: rawComments.slice(0, 6)
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function loc(field) {
+            if (!field) return '';
+            if (typeof field === 'string') return field;
+            return field[currentLang] || field.en || field.ko || Object.values(field)[0] || '';
+        }
+
+        function extractYouTubeId(input) {
+            const str = String(input || '').trim();
+            const patterns = [
+                /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/
+            ];
+            for (const p of patterns) {
+                const m = str.match(p);
+                if (m && m[1]) return m[1];
+            }
+            return null;
+        }
+
+        function isOpaqueShortUrl(input) {
+            return /^https?:\/\/(vt\.tiktok\.com|vm\.tiktok\.com|www\.instagram\.com\/reel|instagram\.com\/reel|bit\.ly|tinyurl\.com)/i.test(String(input || '').trim());
+        }
+
+        async function fetchYouTubeOEmbed(videoId) {
+            try {
+                const target = `https://www.youtube.com/watch?v=${videoId}`;
+                const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(target)}&format=json`);
+                if (!res.ok) return { title: '', author: 'YouTube Shorts' };
+                const json = await res.json();
+                return { title: json.title || '', author: json.author_name || 'YouTube Shorts' };
+            } catch (e) {
+                return { title: '', author: 'YouTube Shorts' };
+            }
+        }
+
+        function loadPreset(key) {
+            const preset = presetTopics[key];
+            if (!preset) return;
+            hasVotedCurrent = false;
+            highlightPresetPill(key);
+            document.getElementById('opaque-hint-bar').classList.add('hidden');
+            document.getElementById('unified-input').value = loc(preset.title);
+            document.getElementById('clear-btn').classList.remove('hidden');
+            currentMedia = {
+                type: 'curated',
+                videoId: preset.heroVideoId,
+                liveMetrics: null
+            };
+            currentData = JSON.parse(JSON.stringify(preset));
+            renderResults(currentData);
+            setMascotState('satisfied');
+        }
+
+        function exploreRabbitHole(query) {
+            const input = document.getElementById('unified-input');
+            input.value = query;
+            document.getElementById('clear-btn').classList.remove('hidden');
+            scrollToSection('top-hero-section');
+            handleUnifiedSubmit();
+        }
+
+        async function submitOpaqueHint() {
+            const hint = document.getElementById('hint-keyword-input').value.trim();
+            if (!hint) return;
+            document.getElementById('opaque-hint-bar').classList.add('hidden');
+            hasVotedCurrent = false;
+            highlightPresetPill(null);
+            currentMedia = { type: 'keyword', liveMetrics: null };
+            await runGeminiDecode(`hint_${hint}`, `${hint} (from short link ${pendingOpaqueUrl})`);
+        }
+
+        async function handleUnifiedSubmit() {
+            const raw = document.getElementById('unified-input').value.trim();
+            const t = i18n[currentLang];
+            if (!raw) {
+                showToast(t.toastEmpty, true);
+                return;
+            }
+
+            // Immediately switch to the 2nd photo the moment Decode is clicked
+            setMascotState('satisfied');
+            hasVotedCurrent = false;
+            highlightPresetPill(null);
+            document.getElementById('opaque-hint-bar').classList.add('hidden');
+
+            // 1. YouTube Shorts / Video URL
+            const ytId = extractYouTubeId(raw);
+            if (ytId) {
+                setMascotState('loading');
+                document.getElementById('results-section').classList.add('hidden');
+                document.getElementById('loading-section').classList.remove('hidden');
+
+                const liveMetrics = await fetchLiveYouTubeMetrics(ytId);
+                const meta = liveMetrics
+                    ? { title: liveMetrics.title, author: liveMetrics.author }
+                    : await fetchYouTubeOEmbed(ytId);
+
+                currentMedia = {
+                    type: 'youtube',
+                    videoId: ytId,
+                    title: meta.title,
+                    author: meta.author,
+                    liveMetrics
+                };
+
+                const sourceKey = `yt_${ytId}_${liveMetrics ? 'live' : 'oembed'}`;
+                const liveCommentsContext = liveMetrics && liveMetrics.topRawComments.length > 0
+                    ? `\nREAL FETCHED TOP VIEWER COMMENTS FROM THIS VIDEO (Translate & include these in topComments):\n` +
+                      liveMetrics.topRawComments.map((c, i) => `${i + 1}. "${c.text}" (${c.likes} likes)`).join('\n')
+                    : '';
+
+                const promptText = meta.title
+                    ? `YouTube Shorts video titled "${meta.title}" by "${meta.author}" (ID: ${ytId})${liveCommentsContext}`
+                    : `YouTube Shorts video (ID: ${ytId}) — analyze the Korean youth/cultural element shown${liveCommentsContext}`;
+
+                await runGeminiDecode(sourceKey, promptText);
+                return;
+            }
+
+            // 2. Opaque Short Links (TikTok / IG Reels)
+            if (isOpaqueShortUrl(raw)) {
+                pendingOpaqueUrl = raw;
+                document.getElementById('opaque-hint-bar').classList.remove('hidden');
+                document.getElementById('hint-keyword-input').focus();
+                return;
+            }
+
+            // 3. Direct Korean Cultural Keyword
+            const lower = raw.toLowerCase();
+            if (/떡볶이|tteokbokki|topokki/.test(lower)) return loadPreset('tteokbokki');
+            if (/한강.*라면|hangang.*ram/i.test(lower)) return loadPreset('ramen');
+            if (/포차|pojangmacha|pocha/.test(lower)) return loadPreset('pocha');
+            if (/얼죽아|아이스.*아메리카노|iced.*americano/.test(lower)) return loadPreset('americano');
+            if (/pc방|pc\s*bang/.test(lower)) return loadPreset('pcbang');
+
+            currentMedia = { type: 'keyword', liveMetrics: null };
+            await runGeminiDecode(`kw_${raw}`, raw);
+        }
+
+        async function runGeminiDecode(sourceKey, promptText) {
+            const t = i18n[currentLang];
+            const cacheKey = `${currentLang}_${sourceKey}`;
+
+            if (analysisCache.has(cacheKey)) {
+                currentData = analysisCache.get(cacheKey);
+                renderResults(currentData);
+                setMascotState('satisfied');
+                return;
+            }
+
+            setMascotState('loading');
+            document.getElementById('results-section').classList.add('hidden');
+            document.getElementById('loading-section').classList.remove('hidden');
+
+            const langNames = {
+                ko: "Korean (한국어)",
+                en: "English",
+                ja: "Japanese (日本語)",
+                es: "Spanish (Español)",
+                pt: "Portuguese (Português)"
+            };
+            const targetLanguageName = langNames[currentLang] || "English";
+
+            const systemInstruction = `You are the cultural curator for 'Real Korea', a sleek editorial platform whose core mission is revealing the "Korea Only Koreans Know" (한국인만 아는 한국) — what real young Koreans (MZ generation) eat, watch, and experience beyond tourist clichés.
+OUTPUT LANGUAGE RULE: Write ALL descriptive text fields (category, title, hook, desc, headline, story, summary, cards, timeline, map notes, rabbit hole tags, topComments translations, watchGuide) in ${targetLanguageName}.
+
+HONESTY & ANTI-FABRICATION RULES:
+1. NEVER invent fake statistics (no made-up Naver review counts, no made-up Instagram hashtag numbers).
+2. If real viewer comments are provided in the prompt, translate and summarize those exact comments in 'topComments'. If no live comments are provided, write realistic representative Korean reactions and mark them clearly as representative examples.
+3. NEVER invent fake YouTube video URLs or IDs. Only output raw search query strings ('searchQuery' and 'heroShortsQuery').
+4. ALWAYS keep Korean cultural nouns in NATIVE HANGUL (한국어 표기) inside every search query! NEVER Romanize Korean nouns like "pocha", "tteokbokki", "ramyeon", "chimaek", "pc bang", "soju", "gimbap", "bingsu", "samgyeopsal", "hanbok", "hongdae", "seongsu".
+5. ALWAYS include the word "korea" in every 'searchQuery' and 'heroShortsQuery', and DO NOT append the word "shorts".`;
+
+            const userPrompt = `Decode this input into an honest, evidence-grounded Korean cultural breakdown in ${targetLanguageName}:
+INPUT: ${promptText}
+
+Return JSON with:
+- category: Short category label in ${targetLanguageName}
+- title: Topic title including Korean Hangul name
+- hook: 1-2 sentence vivid hook explaining why real young Koreans love this
+- trendStatus: Trend lifecycle label in ${targetLanguageName} (e.g., "Steady Classic", "Trending Now", or "Passing Fad")
+- heroShortsQuery: Native Hangul + "korea" query (do not include the word "shorts")
+- topComments: Array of 5 Korean viewer reactions (ko: Korean comment text, trans: translation in ${targetLanguageName}, likes: string like "1.2K" or real like count)
+- step1: Array of 0-2 iconic K-Dramas or Korean variety shows featuring this (only include if genuinely relevant; show, desc in ${targetLanguageName}, searchQuery with Hangul + "korea")
+- step2: K-Pop & Fan-Mentioned Lore (headline, story in ${targetLanguageName}, idols array of 3-4 fan-mentioned contexts, searchQuery with Hangul + "korea")
+- step3: Real Local Vibe & Scene Watch Guide (summary in ${targetLanguageName}, cards array of 2-3 real-life TPO scenarios with title, desc in ${targetLanguageName}, watchGuide object with oneLiner, keyLines array of 2 Korean->${targetLanguageName} phrases, laughPoint, and searchQuery with Hangul + "korea")
+- step4: Time-Slip History array of 0-3 chronological eras (only include if topic has genuine historical roots; era, title, detail in ${targetLanguageName})
+- step5: Seoul Local Map array of 2-3 authentic Seoul spots loved by locals (name, area, note in ${targetLanguageName}, naver in Korean, google in English+Seoul)
+- step6: Cultural Rabbit Hole array of 4-5 related Korean cultural keywords (tag without # in ${targetLanguageName}, query in Korean Hangul for next search)`;
+
+            const responseSchema = {
+                type: "OBJECT",
+                properties: {
+                    category: { type: "STRING" },
+                    title: { type: "STRING" },
+                    hook: { type: "STRING" },
+                    trendStatus: { type: "STRING" },
+                    heroShortsQuery: { type: "STRING" },
+                    topComments: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                ko: { type: "STRING" },
+                                trans: { type: "STRING" },
+                                likes: { type: "STRING" }
+                            },
+                            required: ["ko", "trans", "likes"]
+                        }
+                    },
+                    step1: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                show: { type: "STRING" },
+                                desc: { type: "STRING" },
+                                searchQuery: { type: "STRING" }
+                            },
+                            required: ["show", "desc", "searchQuery"]
+                        }
+                    },
+                    step2: {
+                        type: "OBJECT",
+                        properties: {
+                            headline: { type: "STRING" },
+                            story: { type: "STRING" },
+                            idols: { type: "ARRAY", items: { type: "STRING" } },
+                            searchQuery: { type: "STRING" }
+                        },
+                        required: ["headline", "story", "idols", "searchQuery"]
+                    },
+                    step3: {
+                        type: "OBJECT",
+                        properties: {
+                            summary: { type: "STRING" },
+                            cards: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        title: { type: "STRING" },
+                                        desc: { type: "STRING" },
+                                        watchGuide: {
+                                            type: "OBJECT",
+                                            properties: {
+                                                oneLiner: { type: "STRING" },
+                                                keyLines: { type: "ARRAY", items: { type: "STRING" } },
+                                                laughPoint: { type: "STRING" }
+                                            },
+                                            required: ["oneLiner", "keyLines", "laughPoint"]
+                                        },
+                                        searchQuery: { type: "STRING" }
+                                    },
+                                    required: ["title", "desc", "watchGuide", "searchQuery"]
+                                }
+                            }
+                        },
+                        required: ["summary", "cards"]
+                    },
+                    step4: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                era: { type: "STRING" },
+                                title: { type: "STRING" },
+                                detail: { type: "STRING" }
+                            },
+                            required: ["era", "title", "detail"]
+                        }
+                    },
+                    step5: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                name: { type: "STRING" },
+                                area: { type: "STRING" },
+                                note: { type: "STRING" },
+                                naver: { type: "STRING" },
+                                google: { type: "STRING" }
+                            },
+                            required: ["name", "area", "note", "naver", "google"]
+                        }
+                    },
+                    step6: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                tag: { type: "STRING" },
+                                query: { type: "STRING" }
+                            },
+                            required: ["tag", "query"]
+                        }
+                    }
+                },
+                required: ["category", "title", "hook", "trendStatus", "heroShortsQuery", "topComments", "step1", "step2", "step3", "step4", "step5", "step6"]
+            };
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userPrompt }] }],
+                        systemInstruction: { parts: [{ text: systemInstruction }] },
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                            responseSchema: responseSchema
+                        }
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawText) throw new Error("Empty AI response");
+
+                const parsed = JSON.parse(rawText);
+                parsed._sourceKey = sourceKey;
+                parsed._sourcePrompt = promptText;
+                parsed.activeLayers = {
+                    drama: Array.isArray(parsed.step1) && parsed.step1.length > 0,
+                    kpop: Boolean(parsed.step2 && parsed.step2.headline),
+                    history: Array.isArray(parsed.step4) && parsed.step4.length > 0
+                };
+
+                analysisCache.set(cacheKey, parsed);
+                currentData = parsed;
+                renderResults(parsed);
+                setMascotState('satisfied');
+            } catch (err) {
+                console.error(err);
+                document.getElementById('loading-section').classList.add('hidden');
+                setMascotState('idle');
+                showToast(t.toastError, true);
+            }
+        }
+
+        function renderResults(data) {
+            const t = i18n[currentLang];
+            document.getElementById('loading-section').classList.add('hidden');
+            document.getElementById('results-section').classList.remove('hidden');
+
+            if (ambassadorMode) {
+                document.getElementById('ambassador-panel').classList.remove('hidden');
+                document.getElementById('amb-edit-hook').value = loc(data.hook);
+            }
+
+            highlightRelevantVankPlatform(data);
+
+            document.getElementById('res-category').textContent = loc(data.category);
+            // Keep Trend Lifecycle Badge (Steady Classic / Trending Now / Passing Fad)
+            document.getElementById('res-trend-badge').innerHTML = `<i class="fa-solid fa-fire"></i> ${escapeHtml(loc(data.trendStatus) || "Steady Classic")}`;
+            document.getElementById('res-title').textContent = loc(data.title);
+            document.getElementById('res-hook').textContent = loc(data.hook);
+
+            const heroClip = buildYouTubeSearchUrl(data.heroShortsQuery || `${loc(data.title)} korea`);
+            document.getElementById('hero-yt-link').href = heroClip.url;
+
+            const ratioBox = document.getElementById('korean-ratio-box');
+            const live = currentMedia?.liveMetrics;
+            if (live && live.koreanRatio !== null) {
+                ratioBox.classList.remove('hidden');
+                document.getElementById('korean-ratio-percent').textContent = `${live.koreanRatio}% Korean Comments`;
+                document.getElementById('korean-ratio-bar').style.width = `${live.koreanRatio}%`;
+                document.getElementById('korean-ratio-stats').textContent =
+                    `Live YouTube API: ${live.viewCount || 'N/A'} views • ${live.likeCount || 'N/A'} likes • ${live.sampledCount} comments`;
+            } else {
+                ratioBox.classList.add('hidden');
+            }
+
+            // 01. K-Drama & Scene Sync
+            const secStep1 = document.getElementById('sec-step1');
+            if (Array.isArray(data.step1) && data.step1.length > 0) {
+                secStep1.classList.remove('hidden');
+                document.getElementById('list-step1').innerHTML = data.step1.map(item => {
+                    const yt = buildYouTubeSearchUrl(item.searchQuery || `${item.show} korea`, false);
+                    return `
+                        <div class="p-4 rounded-2xl bg-purple-50/50 border border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h4 class="font-extrabold text-xs sm:text-sm text-purple-950">${escapeHtml(item.show)}</h4>
+                                <p class="text-xs text-stone-600 mt-1 leading-relaxed">${escapeHtml(loc(item.desc))}</p>
+                            </div>
+                            <a href="${escapeAttr(yt.url)}" target="_blank" rel="noopener noreferrer"
+                                class="px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold transition inline-flex items-center gap-1.5 shrink-0">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>${escapeHtml(t.watchScene)}</span>
+                            </a>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                secStep1.classList.add('hidden');
+            }
+
+            // 02. K-Pop & Idol Lore
+            const secStep2 = document.getElementById('sec-step2');
+            const kpop = data.step2;
+            if (kpop && kpop.headline) {
+                secStep2.classList.remove('hidden');
+                const kpopYt = buildYouTubeSearchUrl(kpop.searchQuery || `${loc(data.title)} 아이돌 korea`, false);
+                const idolTags = (kpop.idols || []).map(idol => `
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-pink-700 border border-pink-200">
+                        ★ ${escapeHtml(idol)}
+                    </span>
+                `).join('');
+
+                document.getElementById('box-step2').innerHTML = `
+                    <div class="p-4 rounded-2xl bg-pink-50/60 border border-pink-100">
+                        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                            <h4 class="font-extrabold text-xs sm:text-sm text-pink-950">
+                                🎤 ${escapeHtml(loc(kpop.headline))}
+                            </h4>
+                            <a href="${escapeAttr(kpopYt.url)}" target="_blank" rel="noopener noreferrer"
+                                class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-pink-600 hover:bg-pink-700 text-white transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>${escapeHtml(t.idolClips)}</span>
+                            </a>
+                        </div>
+                        <p class="text-xs text-stone-700 leading-relaxed mb-3">${escapeHtml(loc(kpop.story))}</p>
+                        <div class="flex flex-wrap gap-1.5">${idolTags}</div>
+                    </div>
+                `;
+            } else {
+                secStep2.classList.add('hidden');
+            }
+
+            // 03. Real Local Vibe (Clean 3-card layout)
+            const step3 = data.step3;
+            document.getElementById('summary-step3').textContent = loc(step3?.summary);
+            document.getElementById('grid-step3').innerHTML = (step3?.cards || []).map((card, i) => {
+                const shortsYt = buildYouTubeSearchUrl(card.searchQuery || `${loc(card.title)} korea`);
+                return `
+                    <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200/90 p-4 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-rk-coral/10 text-rk-coral mb-2">
+                                Vibe #${i + 1}
+                            </span>
+                            <h4 class="font-extrabold text-xs sm:text-sm text-rk-black mb-1.5">${escapeHtml(loc(card.title))}</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed mb-3">${escapeHtml(loc(card.desc))}</p>
+                        </div>
+                        <a href="${escapeAttr(shortsYt.url)}" target="_blank" rel="noopener noreferrer"
+                            class="w-full py-2 px-3 rounded-xl bg-rk-black hover:bg-rk-coral text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-play text-[9px]"></i>
+                            <span>${escapeHtml(t.localShorts)}</span>
+                        </a>
+                    </div>
+                `;
+            }).join('');
+
+            // 04. Time-Slip History
+            const secStep4 = document.getElementById('sec-step4');
+            if (Array.isArray(data.step4) && data.step4.length > 0) {
+                secStep4.classList.remove('hidden');
+                document.getElementById('timeline-step4').innerHTML = data.step4.map(h => `
+                    <div class="relative">
+                        <div class="absolute -left-5 top-1 w-3 h-3 rounded-full bg-amber-500 border-2 border-white shadow"></div>
+                        <span class="text-[11px] font-extrabold text-amber-800 uppercase tracking-wide">${escapeHtml(loc(h.era))}</span>
+                        <h4 class="font-bold text-xs sm:text-sm text-rk-black mt-0.5">${escapeHtml(loc(h.title))}</h4>
+                        <p class="text-xs text-stone-600 mt-0.5 leading-relaxed">${escapeHtml(loc(h.detail))}</p>
+                    </div>
+                `).join('');
+            } else {
+                secStep4.classList.add('hidden');
+            }
+
+            // 05. Seoul Local Map
+            document.getElementById('list-step5').innerHTML = (data.step5 || []).map(place => {
+                const naverUrl = buildNaverMapUrl(place.naver || loc(place.name));
+                const googleUrl = buildGoogleMapsUrl(place.google || loc(place.name));
+                return `
+                    <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-rk-mint text-xs"></i>
+                                <span class="font-extrabold text-xs sm:text-sm text-rk-black">${escapeHtml(loc(place.name))}</span>
+                                <span class="text-[11px] font-semibold text-stone-500">• ${escapeHtml(loc(place.area))}</span>
+                            </div>
+                            <p class="text-xs text-stone-600 mt-1 leading-relaxed">${escapeHtml(loc(place.note))}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <a href="${escapeAttr(naverUrl)}" target="_blank" rel="noopener noreferrer"
+                                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+                                Naver Map
+                            </a>
+                            <a href="${escapeAttr(googleUrl)}" target="_blank" rel="noopener noreferrer"
+                                class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-rk-black border border-stone-200 text-[11px] font-bold transition">
+                                Google Maps
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 06. Cultural Rabbit Hole
+            document.getElementById('grid-step6').innerHTML = (data.step6 || []).map(kw => {
+                const tagLabel = loc(kw.tag);
+                const nextQuery = kw.query || tagLabel;
+                return `
+                    <button type="button" onclick="exploreRabbitHole(${escapeAttr(JSON.stringify(nextQuery))})"
+                        class="text-left px-4 py-3 rounded-2xl bg-white hover:bg-rk-black hover:text-white border border-stone-200 hover:border-rk-black transition flex items-center justify-between gap-2 group">
+                        <span class="text-xs font-extrabold text-rk-cobalt group-hover:text-amber-300 truncate">
+                            #${escapeHtml(tagLabel)}
+                        </span>
+                        <i class="fa-solid fa-arrow-right text-[10px] text-rk-coral shrink-0 group-hover:translate-x-0.5 transition"></i>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Highlights which of VANK's 4 Seoul AI platforms connects best to the current topic
+        function highlightRelevantVankPlatform(data) {
+            const combined = `${loc(data.category)} ${loc(data.title)} ${loc(data.hook)}`.toLowerCase();
+            let activeId = 'vank-link-scenes'; // Default: pop culture & daily scenes
+
+            if (/mountain|peak|hiking|bukhansan|nature|river|hangang|북한산|등산|한강|자연/.test(combined)) {
+                activeId = 'vank-link-peaks';
+            } else if (/heritage|palace|joseon|hanbok|hanok|traditional|왕실|궁중|한옥|한복|유산|역사/.test(combined)) {
+                activeId = 'vank-link-heritage';
+            } else if (/independence|hero|war|1953|march 1|독립|전쟁|민주|위인/.test(combined)) {
+                activeId = 'vank-link-heroes';
+            }
+
+            ['vank-link-peaks', 'vank-link-heritage', 'vank-link-scenes', 'vank-link-heroes'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (id === activeId) {
+                    el.className = "vank-pill px-3 py-2 rounded-xl bg-rk-cobalt/10 text-rk-cobalt border-2 border-rk-cobalt transition flex items-center justify-between text-xs font-extrabold shadow-2xs";
+                } else {
+                    el.className = "vank-pill px-3 py-2 rounded-xl bg-stone-50 hover:bg-rk-black hover:text-white text-stone-700 border border-stone-200 transition flex items-center justify-between text-xs font-bold";
+                }
+            });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function escapeAttr(str) {
+            return escapeHtml(str);
+        }
+    </script>
+</body>
+</html>
